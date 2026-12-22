@@ -37,6 +37,16 @@ func is_displaying() -> bool:
 	return visible or not pending_items.is_empty() or not current_item_id.is_empty()
 
 
+func clear_queue() -> void:
+	pending_items.clear()
+	if active_tween != null and active_tween.is_valid():
+		active_tween.kill()
+	auto_close_timer.stop()
+	current_item_id = ""
+	closing = false
+	hide()
+
+
 func dismiss() -> void:
 	if not visible or closing:
 		return
@@ -69,15 +79,19 @@ func _show_next_item() -> void:
 	item_info_label.text = "Вес: %d сл." % GameState.get_item_weight(current_item_id)
 	item_image.texture = _load_item_texture(current_item_id)
 
+	popup_panel.modulate.a = 0.0
+	dimmer.color.a = 0.0
+	get_viewport().gui_release_focus()
+	UIManager.play_sound("item")
 	show()
 	move_to_front()
 	_apply_responsive_layout()
 	await get_tree().process_frame
+	if closing or not visible:
+		return
 
 	popup_panel.pivot_offset = popup_panel.size * 0.5
 	popup_panel.scale = Vector2(0.92, 0.92)
-	popup_panel.modulate.a = 0.0
-	dimmer.color.a = 0.0
 
 	if active_tween != null and active_tween.is_valid():
 		active_tween.kill()

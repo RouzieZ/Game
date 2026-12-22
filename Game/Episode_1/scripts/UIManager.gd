@@ -1,35 +1,91 @@
 extends Node
 
-const MIX_RATE: int = 22050
-const LOOP_SECONDS: int = 6
 const UI_TEXT_COLOR: Color = Color("#e2e6ea")
 const UI_MUTED_COLOR: Color = Color("#8d98a8")
 const UI_HOVER_COLOR: Color = Color(1, 1, 1, 0.15)
 const UI_PRESSED_COLOR: Color = Color(1, 1, 1, 0.09)
 
 var music_player: AudioStreamPlayer
+var previous: AudioStreamPlayer
+var transition: Tween
+var track: String = ""
+var effects: Array[AudioStreamPlayer] = []
+var next_effect: int = 0
+var closing := false
 
 
 func _ready() -> void:
-	if DisplayServer.get_name() == "headless":
+	if DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
+		get_tree().auto_accept_quit = false
+		get_window().close_requested.connect(_on_close_requested)
+	music_player = _player("Music")
+	previous = _player("Music")
+	for index in 4:
+		effects.append(_player("SFX"))
+
+
+func _player(bus_name: String) -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.bus = bus_name
+	add_child(player)
+	return player
+
+
+func play_music(name_id: String) -> void:
+	if closing or DisplayServer.get_name() == "headless":
 		return
-	music_player = AudioStreamPlayer.new()
-	music_player.bus = "Music"
-	music_player.stream = _create_ambient_stream()
-	add_child(music_player)
+	if track == name_id and music_player.playing:
+		return
+	var music := load("res://audio/music/%s.ogg" % name_id) as AudioStreamOggVorbis
+	if music == null:
+		return
+	music.loop = true
+	track = name_id
+	if transition != null and transition.is_valid():
+		transition.kill()
+	var incoming := previous
+	previous = music_player
+	music_player = incoming
+	music_player.stop()
+	music_player.stream = music
+	music_player.volume_linear = 0.0
 	music_player.play()
+	transition = create_tween().set_parallel()
+	transition.tween_property(previous, "volume_linear", 0.0, 1.2)
+	transition.tween_property(music_player, "volume_linear", 0.65, 1.2)
+	transition.chain().tween_callback(previous.stop)
+
+
+func play_sound(cue: String) -> void:
+	if closing or cue.is_empty() or GameState.sound_volume <= 0.001 or DisplayServer.get_name() == "headless":
+		return
+	var player := effects[next_effect]
+	next_effect = (next_effect + 1) % effects.size()
+	player.stream = load("res://audio/sfx/%s.wav" % cue) as AudioStream
+	player.play()
+
+
+func _on_close_requested() -> void:
+	if closing:
+		return
+	closing = true
+	shutdown()
+	# The audio thread releases active Ogg playbacks on its next mixing cycles.
+	await get_tree().create_timer(0.15, true, false, true).timeout
+	get_tree().quit()
 
 
 func shutdown() -> void:
-	if music_player == null:
-		return
-	music_player.stop()
-	music_player.stream = null
-	music_player.queue_free()
-	music_player = null
+	if transition != null and transition.is_valid():
+		transition.kill()
+	for player: AudioStreamPlayer in [music_player, previous] + effects:
+		player.stop()
+		player.stream = null
 
 
 func style_menu_button(button: Button, content_padding: int = 12) -> void:
+	if button.focus_mode != Control.FOCUS_NONE:
+		button.button_down.connect(play_sound.bind("click"))
 	var normal := _create_button_style(Color(0, 0, 0, 0), content_padding)
 	var hover := _create_button_style(UI_HOVER_COLOR, content_padding)
 	var pressed := _create_button_style(UI_PRESSED_COLOR, content_padding)
@@ -73,27 +129,3 @@ func _create_button_style(background: Color, padding: int) -> StyleBoxFlat:
 	style.content_margin_right = float(padding)
 	style.content_margin_bottom = 7.0
 	return style
-
-
-func _create_ambient_stream() -> AudioStreamWAV:
-	var sample_count: int = MIX_RATE * LOOP_SECONDS
-	var audio_data := PackedByteArray()
-	audio_data.resize(sample_count * 2)
-	for index in sample_count:
-		var time: float = float(index) / float(MIX_RATE)
-		var envelope: float = 0.72 + 0.28 * sin(TAU * time / float(LOOP_SECONDS))
-		var sample: float = (
-			sin(TAU * 46.0 * time) * 0.018
-			+ sin(TAU * 69.0 * time) * 0.008
-		) * envelope
-		audio_data.encode_s16(index * 2, clampi(int(sample * 32767.0), -32768, 32767))
-
-	var stream := AudioStreamWAV.new()
-	stream.format = AudioStreamWAV.FORMAT_16_BITS
-	stream.mix_rate = MIX_RATE
-	stream.stereo = false
-	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	stream.loop_begin = 0
-	stream.loop_end = sample_count
-	stream.data = audio_data
-	return stream

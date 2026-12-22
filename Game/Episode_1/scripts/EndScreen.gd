@@ -6,6 +6,7 @@ signal menu_requested
 
 var title_label: Label
 var text_label: Label
+var scroll: ScrollContainer
 var summary_label: Label
 
 
@@ -14,10 +15,14 @@ func _ready() -> void:
 	hide()
 
 
-func open_ending(scene: Dictionary) -> void:
+func open_ending(scene: Dictionary, reaction: String = "") -> void:
 	show()
 	title_label.text = str(scene.get("title", "Концовка"))
-	text_label.text = str(scene.get("text", ""))
+	scroll.scroll_vertical = 0
+	text_label.add_theme_font_size_override("font_size", GameState.text_size)
+	text_label.text = StoryManager.get_scene_text(scene)
+	if not reaction.is_empty():
+		text_label.text = reaction + "\n\n" + text_label.text
 	summary_label.text = "Человечность: %d | Выживание: %d | Мила: %s" % [
 		GameState.humanity,
 		GameState.survival,
@@ -28,7 +33,7 @@ func open_ending(scene: Dictionary) -> void:
 func _build_ui() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var background := ColorRect.new()
-	background.color = Color(0.01, 0.015, 0.02, 0.72)
+	background.color = Color(0.01, 0.015, 0.02, 0.45)
 	background.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 	var margin := MarginContainer.new()
@@ -41,11 +46,13 @@ func _build_ui() -> void:
 	root.add_theme_constant_override("separation", 16)
 	margin.add_child(root)
 	title_label = Label.new()
+	title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_label.add_theme_font_size_override("font_size", 36)
 	title_label.add_theme_color_override("font_color", Color("#d96f4d"))
 	root.add_child(title_label)
-	var scroll := ScrollContainer.new()
+	scroll = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.custom_minimum_size = Vector2(0, 220)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_child(scroll)

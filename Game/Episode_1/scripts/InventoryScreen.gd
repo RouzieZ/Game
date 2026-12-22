@@ -10,6 +10,8 @@ const MUTED_COLOR: Color = Color("#8d98a8")
 const ACCENT_COLOR: Color = Color("#d96f4d")
 
 var modal_panel: PanelContainer
+var title: Label
+var details_row: BoxContainer
 var item_grid: GridContainer
 var weight_label: Label
 var description_label: Label
@@ -17,7 +19,7 @@ var message_label: Label
 var use_button: Button
 var discard_button: Button
 var selected_item_id: String = ""
-var item_panels: Dictionary = {}
+var item_panels: Array[PanelContainer] = []
 
 
 func _ready() -> void:
@@ -28,6 +30,8 @@ func _ready() -> void:
 
 
 func open_screen() -> void:
+	message_label.text = ""
+	selected_item_id = ""
 	show()
 	move_to_front()
 	refresh()
@@ -35,7 +39,7 @@ func open_screen() -> void:
 
 
 func refresh() -> void:
-	if item_grid == null:
+	if not visible or item_grid == null:
 		return
 
 	weight_label.text = "Вес рюкзака: %d / %d" % [
@@ -88,7 +92,7 @@ func _build_ui() -> void:
 	header.add_theme_constant_override("separation", 16)
 	root.add_child(header)
 
-	var title := Label.new()
+	title = Label.new()
 	title.text = "Inventory / Инвентарь"
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.add_theme_font_size_override("font_size", 30)
@@ -125,7 +129,7 @@ func _build_ui() -> void:
 	details.add_theme_stylebox_override("panel", _create_details_style())
 	root.add_child(details)
 
-	var details_row := HBoxContainer.new()
+	details_row = BoxContainer.new()
 	details_row.add_theme_constant_override("separation", 14)
 	details.add_child(details_row)
 
@@ -165,11 +169,12 @@ func _build_ui() -> void:
 
 func _add_item_slot(item_id: String) -> void:
 	var slot := PanelContainer.new()
-	slot.custom_minimum_size = Vector2(190, 180)
+	slot.custom_minimum_size = Vector2(154, 180)
 	slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	slot.add_theme_stylebox_override("panel", _create_slot_style(item_id == selected_item_id))
 	item_grid.add_child(slot)
-	item_panels[item_id] = slot
+	slot.set_meta("item_id", item_id)
+	item_panels.append(slot)
 
 	var slot_content := VBoxContainer.new()
 	slot_content.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -177,7 +182,7 @@ func _add_item_slot(item_id: String) -> void:
 	slot.add_child(slot_content)
 
 	var image_button := TextureButton.new()
-	image_button.custom_minimum_size = Vector2(150, 138)
+	image_button.custom_minimum_size = Vector2(128, 138)
 	image_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	image_button.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	image_button.ignore_texture_size = true
@@ -185,8 +190,8 @@ func _add_item_slot(item_id: String) -> void:
 	image_button.texture_normal = _load_item_texture(item_id)
 	image_button.tooltip_text = GameState.get_item_description(item_id)
 	image_button.pressed.connect(_select_item.bind(item_id))
-	image_button.mouse_entered.connect(_set_slot_hover.bind(item_id, true))
-	image_button.mouse_exited.connect(_set_slot_hover.bind(item_id, false))
+	image_button.mouse_entered.connect(_set_slot_hover.bind(slot, true))
+	image_button.mouse_exited.connect(_set_slot_hover.bind(slot, false))
 	slot_content.add_child(image_button)
 
 	var item_name := Label.new()
@@ -195,14 +200,14 @@ func _add_item_slot(item_id: String) -> void:
 		GameState.get_item_weight(item_id)
 	]
 	item_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	item_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	item_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	item_name.add_theme_color_override("font_color", TEXT_COLOR)
 	slot_content.add_child(item_name)
 
 
 func _add_empty_slot() -> void:
 	var slot := PanelContainer.new()
-	slot.custom_minimum_size = Vector2(190, 180)
+	slot.custom_minimum_size = Vector2(154, 180)
 	slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	slot.add_theme_stylebox_override("panel", _create_empty_slot_style())
 	item_grid.add_child(slot)
@@ -228,10 +233,8 @@ func _select_item(item_id: String) -> void:
 	_update_selection()
 
 
-func _set_slot_hover(item_id: String, hovered: bool) -> void:
-	if not item_panels.has(item_id):
-		return
-	var panel := item_panels[item_id] as PanelContainer
+func _set_slot_hover(panel: PanelContainer, hovered: bool) -> void:
+	var item_id := str(panel.get_meta("item_id"))
 	panel.add_theme_stylebox_override(
 		"panel",
 		_create_slot_style(item_id == selected_item_id, hovered)
@@ -239,11 +242,11 @@ func _set_slot_hover(item_id: String, hovered: bool) -> void:
 
 
 func _update_selection() -> void:
-	for item_id in item_panels:
-		var panel := item_panels[item_id] as PanelContainer
+	for panel in item_panels:
+		var item_id := str(panel.get_meta("item_id"))
 		panel.add_theme_stylebox_override(
 			"panel",
-			_create_slot_style(str(item_id) == selected_item_id)
+			_create_slot_style(item_id == selected_item_id)
 		)
 
 	if selected_item_id.is_empty():
@@ -286,6 +289,9 @@ func _apply_responsive_layout() -> void:
 	var panel_height: float = minf(viewport_size.y - (20.0 if compact else 48.0), 780.0)
 	modal_panel.custom_minimum_size = Vector2(maxf(panel_width, 300.0), maxf(panel_height, 420.0))
 	item_grid.columns = 2 if compact else 3
+	details_row.vertical = compact
+	title.text = "Инвентарь" if compact else "Inventory / Инвентарь"
+	title.add_theme_font_size_override("font_size", 22 if compact else 30)
 
 
 func _create_panel_style() -> StyleBoxFlat:

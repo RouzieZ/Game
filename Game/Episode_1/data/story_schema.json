@@ -4,6 +4,10 @@
     "chapter": "string",
     "title": "string",
     "text": "string",
+    "background": "location_id",
+    "music": "track_id",
+    "sfx": "optional_cue_id",
+    "paragraphs": [{ "conditions": [], "text": "string" }],
     "conditions": [],
     "choices": []
   },
@@ -13,6 +17,7 @@
     "conditions": [],
     "effects": [],
     "next": "scene_id",
+    "hide_when_unavailable": false,
     "result_text": "string"
   },
   "supported_conditions": [

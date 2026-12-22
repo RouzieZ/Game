@@ -13,6 +13,7 @@ var title_label: Label
 var body_label: Label
 var status_label: Label
 var actions_box: VBoxContainer
+var scroll: ScrollContainer
 var current_scene: Dictionary = {}
 
 
@@ -22,17 +23,21 @@ func _ready() -> void:
 	hide()
 
 
-func open_scene(scene: Dictionary) -> void:
+func open_scene(scene: Dictionary, reaction: String = "") -> void:
 	current_scene = scene
+	scroll.scroll_vertical = 0
+	body_label.text = StoryManager.get_scene_text(scene)
+	if not reaction.is_empty():
+		body_label.text = reaction + "\n\n" + body_label.text
+	body_label.add_theme_font_size_override("font_size", GameState.text_size)
 	show()
 	refresh()
 
 
 func refresh() -> void:
-	if current_scene.is_empty() or actions_box == null:
+	if not visible or current_scene.is_empty() or actions_box == null:
 		return
 	title_label.text = str(current_scene.get("title", "Привал"))
-	body_label.text = str(current_scene.get("text", ""))
 	status_label.text = "Здоровье: %s | Усталость: %s | Голод: %s | Вес: %d/%d" % [
 		GameState.get_health_label(),
 		GameState.get_fatigue_label(),
@@ -41,6 +46,7 @@ func refresh() -> void:
 		GameState.INVENTORY_LIMIT
 	]
 	for child in actions_box.get_children():
+		actions_box.remove_child(child)
 		child.queue_free()
 
 	var choices_value: Variant = current_scene.get("choices", [])
@@ -61,7 +67,7 @@ func refresh() -> void:
 func _build_ui() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var background := ColorRect.new()
-	background.color = Color(0.01, 0.015, 0.02, 0.72)
+	background.color = Color(0.01, 0.015, 0.02, 0.45)
 	background.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 	var margin := MarginContainer.new()
@@ -69,9 +75,13 @@ func _build_ui() -> void:
 	for side in ["margin_left", "margin_top", "margin_right", "margin_bottom"]:
 		margin.add_theme_constant_override(side, 20)
 	add_child(margin)
+	scroll = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	margin.add_child(scroll)
 	var root := VBoxContainer.new()
+	root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	root.add_theme_constant_override("separation", 12)
-	margin.add_child(root)
+	scroll.add_child(root)
 
 	var header := HBoxContainer.new()
 	root.add_child(header)
@@ -96,13 +106,10 @@ func _build_ui() -> void:
 	status_label.add_theme_color_override("font_color", ACCENT_COLOR)
 	root.add_child(status_label)
 
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root.add_child(scroll)
 	actions_box = VBoxContainer.new()
 	actions_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	actions_box.add_theme_constant_override("separation", 8)
-	scroll.add_child(actions_box)
+	root.add_child(actions_box)
 
 
 func _add_choice_button(choice: Dictionary, availability: Dictionary) -> void:

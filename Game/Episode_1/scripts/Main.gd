@@ -6,7 +6,7 @@ const CHOICE_BUTTON_HEIGHT: int = 56
 const CHOICE_GRID_BUTTON_HEIGHT: int = 46
 const CHOICE_GRID_MOBILE_HEIGHT: int = 60
 const MOBILE_BREAKPOINT: int = 760
-const TEXT_REVEAL_BASE_SPEED: float = 34.0
+const TEXT_REVEAL_BASE_SPEED: float = 19.0
 const TEXT_SCROLL_SMOOTHING: float = 8.0
 const TEXT_SCROLL_BOTTOM_PADDING: float = 24.0
 const GAME_INFO_PATH: String = "res://data/game_info.json"
@@ -25,7 +25,7 @@ const BUTTON_HOVER_COLOR: Color = Color("#2a3545")
 const BUTTON_PRESSED_COLOR: Color = Color("#18202d")
 const BUTTON_DISABLED_COLOR: Color = Color("#11151c")
 const TEXT_COLOR: Color = Color("#e2e6ea")
-const MUTED_TEXT_COLOR: Color = Color("#7c8899")
+const MUTED_TEXT_COLOR: Color = Color("#b4bfca")
 const ACCENT_COLOR: Color = Color("#d96f4d")
 
 var margin_container: MarginContainer
@@ -58,7 +58,7 @@ var game_menu_panel: PanelContainer
 var choices_panel: PanelContainer
 var choices_scroll: ScrollContainer
 var choices_box: VBoxContainer
-var skip_hint_label: Label
+var backdrop := preload("res://scripts/SceneBackdrop.gd").new()
 var choice_buttons: Array[Button] = []
 var status_icon_buttons: Dictionary = {}
 var status_icons_grid: GridContainer
@@ -72,21 +72,30 @@ var story_auto_scroll_active: bool = false
 
 
 func _ready() -> void:
+	_update_window_scale()
+	get_window().size_changed.connect(_update_window_scale)
 	_build_ui()
 	StoryManager.scene_changed.connect(_render_scene)
 	GameState.state_changed.connect(_render_status)
 	GameState.item_added.connect(_on_item_added)
 	SaveManager.save_changed.connect(_update_save_status)
 	resized.connect(_apply_responsive_layout)
-	_render_scene(StoryManager.get_current_scene())
 	_update_save_status()
 	_apply_responsive_layout()
 	YandexSDK.init_sdk()
 	YandexSDK.game_ready()
 
 
+func _update_window_scale() -> void:
+	# Keep portrait controls legible instead of fitting a 1280-wide canvas on a phone.
+	var window := get_window()
+	var base := Vector2i(480, 720) if window.size.x < window.size.y else Vector2i(1280, 720)
+	if window.content_scale_size != base:
+		window.content_scale_size = base
+
+
 func _process(delta: float) -> void:
-	if not story_auto_scroll_active or story_scroll == null:
+	if not story_auto_scroll_active or _story_blocked():
 		return
 
 	var scroll_bar: VScrollBar = story_scroll.get_v_scroll_bar()
@@ -103,13 +112,7 @@ func _process(delta: float) -> void:
 
 
 func _build_ui() -> void:
-	var background := TextureRect.new()
-	background.texture = load("res://ep_one.jpg")
-	background.expand = true
-	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	background.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(background)
+	add_child(backdrop)
 
 	margin_container = MarginContainer.new()
 	margin_container.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -189,10 +192,12 @@ func _build_game_screen() -> void:
 	heading_box.add_child(game_title_label)
 
 	chapter_label = Label.new()
+	chapter_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	chapter_label.add_theme_color_override("font_color", MUTED_TEXT_COLOR)
 	heading_box.add_child(chapter_label)
 
 	title_label = Label.new()
+	title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title_label.add_theme_font_size_override("font_size", 28)
 	title_label.add_theme_color_override("font_color", TEXT_COLOR)
 	heading_box.add_child(title_label)
@@ -222,6 +227,7 @@ func _build_game_screen() -> void:
 	game_menu_button.focus_mode = Control.FOCUS_ALL
 	game_menu_button.add_theme_font_size_override("font_size", 24)
 	game_menu_button.pressed.connect(_toggle_game_menu)
+	game_menu_button.button_down.connect(UIManager.play_sound.bind("click"))
 	_style_burger_button(game_menu_button)
 	header_actions.add_child(game_menu_button)
 
@@ -234,6 +240,7 @@ func _build_game_screen() -> void:
 	game_container.add_child(content_grid)
 
 	story_scroll = ScrollContainer.new()
+	story_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	story_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	story_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	story_scroll.resized.connect(_sync_story_width)
@@ -247,6 +254,9 @@ func _build_game_screen() -> void:
 	body_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body_label.add_theme_font_size_override("normal_font_size", 20)
 	body_label.add_theme_color_override("default_color", TEXT_COLOR)
+	body_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	body_label.add_theme_constant_override("shadow_offset_x", 1)
+	body_label.add_theme_constant_override("shadow_offset_y", 1)
 	story_scroll.add_child(body_label)
 	call_deferred("_sync_story_width")
 
@@ -265,13 +275,6 @@ func _build_game_screen() -> void:
 	save_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	save_status_label.add_theme_color_override("font_color", MUTED_TEXT_COLOR)
 	info_sidebar.add_child(save_status_label)
-
-	skip_hint_label = Label.new()
-	skip_hint_label.text = "Пробел или касание: показать текст целиком"
-	skip_hint_label.visible = false
-	skip_hint_label.add_theme_color_override("font_color", MUTED_TEXT_COLOR)
-	skip_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info_sidebar.add_child(skip_hint_label)
 
 	status_label = Label.new()
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -328,6 +331,12 @@ func _add_menu_button(parent: Control, label_text: String, callback: Callable) -
 
 
 func _show_main_menu(message: String = "") -> void:
+	reveal_generation += 1
+	is_revealing_text = false
+	story_auto_scroll_active = false
+	item_popup.clear_queue()
+	backdrop.change("menu")
+	UIManager.play_music("school")
 	_close_game_menu()
 	settings_returns_to_game = false
 	if main_menu_container != null:
@@ -345,7 +354,8 @@ func _show_main_menu(message: String = "") -> void:
 	YandexSDK.gameplay_stop()
 
 
-func _show_game_screen() -> void:
+func _show_game_screen(restart: bool = false) -> void:
+	item_popup.clear_queue()
 	_close_game_menu()
 	settings_returns_to_game = false
 	if main_menu_container != null:
@@ -359,10 +369,12 @@ func _show_game_screen() -> void:
 		game_container.visible = true
 		game_container.add_theme_color_override("background_color", PANEL_COLOR)
 
-	_render_scene(StoryManager.get_current_scene())
-	_update_save_status()
-	call_deferred("_focus_first_available_choice")
 	YandexSDK.gameplay_start()
+	if restart:
+		StoryManager.restart_story()
+	else:
+		_render_scene(StoryManager.get_current_scene())
+	_update_save_status()
 
 
 func _update_menu_state(message: String = "") -> void:
@@ -375,8 +387,7 @@ func _update_menu_state(message: String = "") -> void:
 
 
 func _on_menu_new_game_pressed() -> void:
-	StoryManager.restart_story()
-	_show_game_screen()
+	_show_game_screen(true)
 
 
 func _on_menu_continue_pressed() -> void:
@@ -384,7 +395,7 @@ func _on_menu_continue_pressed() -> void:
 		StoryManager.last_result_text = ""
 		_show_game_screen()
 	else:
-		_update_menu_state("Нет сохранения для загрузки.")
+		_update_menu_state(SaveManager.last_error)
 
 
 func _on_menu_settings_pressed() -> void:
@@ -445,9 +456,12 @@ func _add_game_menu_entry(parent: Control, label_text: String, callback: Callabl
 
 
 func _toggle_game_menu() -> void:
+	if item_popup.is_displaying() or inventory_screen.visible:
+		return
 	if game_menu_layer.visible:
 		_close_game_menu()
 	else:
+		get_viewport().gui_release_focus()
 		game_menu_layer.show()
 		game_menu_layer.move_to_front()
 
@@ -503,10 +517,12 @@ func _load_game_title() -> String:
 func _render_scene(scene: Dictionary) -> void:
 	reveal_generation += 1
 	var render_generation: int = reveal_generation
+	choice_buttons.clear()
+	story_auto_scroll_active = false
 	is_revealing_text = false
 	skip_text_reveal = false
 	body_label.visible_characters = -1
-	skip_hint_label.visible = false
+
 	if choices_panel != null:
 		choices_panel.show()
 
@@ -518,12 +534,17 @@ func _render_scene(scene: Dictionary) -> void:
 		_render_status()
 		return
 
+	backdrop.change(str(scene.get("background", "corridor")))
+	UIManager.play_music(str(scene.get("music", "school")))
+	UIManager.play_sound(str(scene.get("sfx", "")))
+	var reaction_text: String = StoryManager.last_result_text
+	StoryManager.last_result_text = ""
 	var scene_type: String = str(scene.get("type", "story"))
 	if scene_type == "camp" or bool(scene.get("camp", false)):
-		_show_rest_screen(scene)
+		_show_rest_screen(scene, reaction_text)
 		return
 	if scene_type == "ending":
-		_show_end_screen(scene)
+		_show_end_screen(scene, reaction_text)
 		return
 
 	if rest_screen != null:
@@ -538,16 +559,14 @@ func _render_scene(scene: Dictionary) -> void:
 	chapter_label.text = str(scene.get("chapter", ""))
 	title_label.text = str(scene.get("title", ""))
 	body_label.add_theme_font_size_override("normal_font_size", int(GameState.text_size))
-	var reaction_text: String = StoryManager.last_result_text
-	StoryManager.last_result_text = ""
-	var scene_text: String = str(scene.get("text", ""))
+	var scene_text := StoryManager.get_scene_text(scene)
 	var text_content: String = _compose_story_text(reaction_text, scene_text)
 	var reaction_character_count: int = reaction_text.length()
+	_render_status()
 	var should_settle_scroll: bool = false
 	if GameState.text_reveal_animation:
 		choices_box.visible = false
 		choices_panel.hide()
-		skip_hint_label.visible = true
 		should_settle_scroll = await _reveal_body_text(
 			text_content,
 			render_generation,
@@ -555,13 +574,11 @@ func _render_scene(scene: Dictionary) -> void:
 		)
 		if render_generation != reveal_generation:
 			return
-		skip_hint_label.visible = false
 	else:
 		body_label.text = text_content
 		body_label.visible_characters = -1
 		call_deferred("_sync_story_width")
 		_scroll_story_to_top()
-	_render_status()
 	var choices_value: Variant = scene.get("choices", [])
 	var choices: Array = []
 	if typeof(choices_value) == TYPE_ARRAY:
@@ -601,6 +618,7 @@ func _apply_responsive_layout() -> void:
 		game_container.add_theme_constant_override("separation", root_gap)
 	if game_title_label != null:
 		game_title_label.visible = not compact
+		title_label.add_theme_font_size_override("font_size", 22 if compact else 28)
 	if game_header != null:
 		game_header.columns = 2
 	if content_grid != null:
@@ -609,10 +627,15 @@ func _apply_responsive_layout() -> void:
 		info_panel.custom_minimum_size.x = 0.0 if compact else 350.0
 		info_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN if compact else Control.SIZE_EXPAND_FILL
 	if status_icons_grid != null:
-		status_icons_grid.columns = 3 if compact else 2
+		var spacious := not compact and viewport_size.y >= 860.0
+		status_icons_grid.columns = 6 if compact else (2 if spacious else 3)
+		info_sidebar.add_theme_constant_override("separation", 4 if compact else 12)
+		status_label.add_theme_font_size_override("font_size", 14 if compact else 16)
+		save_status_label.add_theme_font_size_override("font_size", 14 if compact else 16)
 		for status_button_value in status_icon_buttons.values():
 			var status_button := status_button_value as Button
-			status_button.custom_minimum_size = Vector2(76, 72) if compact else Vector2(118, 92)
+			var desktop_size := Vector2(118, 92) if spacious else Vector2(82, 64)
+			status_button.custom_minimum_size = Vector2(58, 52) if compact else desktop_size
 
 	if game_menu_panel != null:
 		game_menu_panel.offset_left = -278.0 if compact else -292.0
@@ -655,6 +678,7 @@ func _add_status_icon(parent: Control, status_id: String) -> void:
 	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_default_cursor_shape = Control.CURSOR_HELP
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.expand_icon = true
 	UIManager.style_menu_button(button, 8)
 	parent.add_child(button)
 	status_icon_buttons[status_id] = button
@@ -834,6 +858,7 @@ func _render_choices(choices: Array) -> void:
 		restart_button.call_deferred("grab_focus")
 		return
 
+	choices_scroll.scroll_vertical = 0
 	var choice_index: int = 1
 	var current_row: HBoxContainer = null
 	for choice_data in choices:
@@ -842,6 +867,9 @@ func _render_choices(choices: Array) -> void:
 			continue
 
 		var choice: Dictionary = choice_value as Dictionary
+		var availability := StoryManager.get_choice_availability(choice)
+		if not availability.available and bool(choice.get("hide_when_unavailable", false)):
+			continue
 		var choice_id: String = str(choice.get("id", ""))
 		if choice_index % 2 == 1:
 			current_row = HBoxContainer.new()
@@ -858,13 +886,11 @@ func _render_choices(choices: Array) -> void:
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.set_meta("choice_id", choice_id)
 
-		var availability: Dictionary = StoryManager.get_choice_availability(choice)
 		if not bool(availability.get("available", false)):
 			button.disabled = true
 			button.text += "  [%s]" % str(availability.get("reason", "недоступно"))
 
 		button.pressed.connect(_on_choice_pressed.bind(choice_id))
-		_style_button(button)
 		_style_choice_button(button)
 		current_row.add_child(button)
 		choice_buttons.append(button)
@@ -885,8 +911,6 @@ func _update_choices_layout(force_compact: Variant = null) -> void:
 		else viewport_size.x <= MOBILE_BREAKPOINT or viewport_size.y <= 560.0
 	)
 	var button_height: int = CHOICE_GRID_MOBILE_HEIGHT if compact else CHOICE_GRID_BUTTON_HEIGHT
-	var available_width: float = maxf(viewport_size.x - float((MOBILE_MARGIN if compact else DESKTOP_MARGIN) * 2), 280.0)
-	choices_box.custom_minimum_size.x = available_width
 	var gap: int = 6
 	for child in choices_box.get_children():
 		if child is HBoxContainer:
@@ -907,11 +931,21 @@ func _update_choices_layout(force_compact: Variant = null) -> void:
 	choices_scroll.custom_minimum_size.y = minf(maximum_height, rows_height)
 
 
+func _story_blocked() -> bool:
+	return (
+		not game_container.visible or game_menu_layer.visible
+		or inventory_screen.visible or item_popup.is_displaying()
+	)
+
+
 func _on_choice_pressed(choice_id: String) -> void:
-	StoryManager.select_choice(choice_id)
+	if not is_revealing_text and not _story_blocked():
+		StoryManager.select_choice(choice_id)
 
 
 func _focus_first_available_choice() -> void:
+	if _story_blocked():
+		return
 	for button in choice_buttons:
 		if not button.disabled:
 			button.grab_focus()
@@ -919,12 +953,20 @@ func _focus_first_available_choice() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if (
-		game_container == null
-		or not game_container.visible
-		or not is_revealing_text
-		or (item_popup != null and item_popup.is_displaying())
-	):
+	if event.is_action_pressed("ui_cancel"):
+		if item_popup.is_displaying():
+			item_popup.dismiss()
+		elif inventory_screen.visible:
+			_on_inventory_back_requested()
+		elif settings_screen.visible:
+			_on_settings_back_pressed()
+		elif game_container.visible:
+			_toggle_game_menu()
+		else:
+			return
+		get_viewport().set_input_as_handled()
+		return
+	if not is_revealing_text or _story_blocked():
 		return
 
 	var should_skip: bool = false
@@ -937,10 +979,13 @@ func _input(event: InputEvent) -> void:
 		)
 	elif event is InputEventMouseButton:
 		var mouse_event: InputEventMouseButton = event as InputEventMouseButton
-		should_skip = mouse_event.pressed and mouse_event.button_index == MOUSE_BUTTON_LEFT
+		should_skip = (
+			mouse_event.pressed and mouse_event.button_index == MOUSE_BUTTON_LEFT
+			and story_scroll.get_global_rect().has_point(mouse_event.position)
+		)
 	elif event is InputEventScreenTouch:
 		var touch_event: InputEventScreenTouch = event as InputEventScreenTouch
-		should_skip = touch_event.pressed
+		should_skip = touch_event.pressed and story_scroll.get_global_rect().has_point(touch_event.position)
 
 	if should_skip:
 		_skip_text_reveal()
@@ -948,7 +993,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if game_container == null or not game_container.visible:
+	if is_revealing_text or _story_blocked():
 		return
 
 	if not (event is InputEventKey):
@@ -974,6 +1019,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	get_viewport().set_input_as_handled()
+	UIManager.play_sound("click")
 	_on_choice_pressed(choice_id)
 
 
@@ -1038,8 +1084,7 @@ func _skip_text_reveal() -> void:
 
 
 func _on_new_game_pressed() -> void:
-	StoryManager.restart_story()
-	_show_game_screen()
+	_show_game_screen(true)
 
 
 func _on_inventory_pressed() -> void:
@@ -1059,7 +1104,7 @@ func _on_load_pressed() -> void:
 		_show_game_screen()
 		_update_save_status("Сохранение загружено.")
 	else:
-		_update_save_status("Нет сохранения для загрузки.")
+		_update_save_status(SaveManager.last_error)
 
 
 func _on_delete_save_pressed() -> void:
@@ -1080,6 +1125,9 @@ func _on_settings_back_pressed() -> void:
 			settings_screen.hide()
 		if game_container != null:
 			game_container.show()
+		body_label.add_theme_font_size_override("normal_font_size", GameState.text_size)
+		if not GameState.text_reveal_animation:
+			_skip_text_reveal()
 		YandexSDK.gameplay_start()
 		return
 
@@ -1151,6 +1199,10 @@ func _hide_game_overlays() -> void:
 
 
 func _open_inventory(from_rest: bool) -> void:
+	if item_popup.is_displaying() or game_menu_layer.visible:
+		return
+	get_viewport().gui_release_focus()
+	UIManager.play_sound("bag")
 	inventory_returns_to_rest = from_rest
 	_close_game_menu()
 	if rest_screen != null:
@@ -1163,19 +1215,22 @@ func _open_inventory(from_rest: bool) -> void:
 func _on_inventory_back_requested() -> void:
 	inventory_screen.hide()
 	if inventory_returns_to_rest:
-		rest_screen.open_scene(StoryManager.get_current_scene())
+		rest_screen.show()
+		rest_screen.refresh()
 	else:
 		game_container.show()
 		_render_status()
+		if not is_revealing_text:
+			_render_choices(StoryManager.get_current_choices())
 
 
-func _show_rest_screen(scene: Dictionary) -> void:
+func _show_rest_screen(scene: Dictionary, reaction: String) -> void:
 	game_container.hide()
 	if inventory_screen != null:
 		inventory_screen.hide()
 	if end_screen != null:
 		end_screen.hide()
-	rest_screen.open_scene(scene)
+	rest_screen.open_scene(scene, reaction)
 	YandexSDK.gameplay_start()
 
 
@@ -1187,19 +1242,18 @@ func _on_rest_inventory_requested() -> void:
 	_open_inventory(true)
 
 
-func _show_end_screen(scene: Dictionary) -> void:
+func _show_end_screen(scene: Dictionary, reaction: String) -> void:
 	game_container.hide()
 	if inventory_screen != null:
 		inventory_screen.hide()
 	if rest_screen != null:
 		rest_screen.hide()
-	end_screen.open_ending(scene)
+	end_screen.open_ending(scene, reaction)
 	YandexSDK.gameplay_stop()
 
 
 func _on_end_restart_requested() -> void:
-	StoryManager.restart_story()
-	_show_game_screen()
+	_show_game_screen(true)
 
 
 func _compose_story_text(reaction_text: String, scene_text: String) -> String:
@@ -1221,6 +1275,7 @@ func _reveal_body_text(
 	pause_after_character: int = 0
 ) -> bool:
 	body_label.text = text_content
+	is_revealing_text = true
 	body_label.visible_characters = 0
 	_sync_story_width()
 	_scroll_story_to_top()
@@ -1229,48 +1284,29 @@ func _reveal_body_text(
 		return false
 
 	var total: int = body_label.get_total_character_count()
-	if total == 0:
-		body_label.visible_characters = -1
-		return false
-
-	is_revealing_text = true
-	skip_text_reveal = false
 	story_auto_scroll_active = true
-	var reveal_speed: float = TEXT_REVEAL_BASE_SPEED * maxf(0.5, GameState.text_speed)
-	var started_at: int = Time.get_ticks_msec()
-	var reaction_pause_complete: bool = pause_after_character <= 0
-
+	var characters := 0.0
+	var pause_remaining := 0.0
 	while body_label.visible_characters < total:
 		if generation != reveal_generation:
 			return false
 		if skip_text_reveal:
 			break
-
-		var elapsed_seconds: float = float(Time.get_ticks_msec() - started_at) / 1000.0
-		var next_visible_count: int = mini(total, int(elapsed_seconds * reveal_speed))
-		if not reaction_pause_complete and next_visible_count >= pause_after_character:
-			body_label.visible_characters = mini(pause_after_character, total)
-			_update_story_scroll_target_to_visible_text()
-			var pause_started_at: int = Time.get_ticks_msec()
-			while Time.get_ticks_msec() - pause_started_at < 450:
-				await get_tree().process_frame
-				if generation != reveal_generation:
-					return false
-				if skip_text_reveal:
-					break
-			started_at += Time.get_ticks_msec() - pause_started_at
-			reaction_pause_complete = true
-			continue
-
-		body_label.visible_characters = next_visible_count
+		if not _story_blocked():
+			var delta := get_process_delta_time()
+			if pause_remaining > 0.0:
+				pause_remaining -= delta
+			else:
+				characters += delta * TEXT_REVEAL_BASE_SPEED * GameState.text_speed
+				if pause_after_character > 0 and characters >= pause_after_character:
+					characters = float(pause_after_character)
+					pause_after_character = 0
+					pause_remaining = 0.45
+				body_label.visible_characters = mini(total, int(characters))
+				_update_story_scroll_target_to_visible_text()
 		await get_tree().process_frame
 		if generation != reveal_generation:
 			return false
-		if not skip_text_reveal:
-			_update_story_scroll_target_to_visible_text()
-
-	if generation != reveal_generation:
-		return false
 
 	var was_skipped: bool = skip_text_reveal
 	body_label.visible_characters = -1
@@ -1305,7 +1341,9 @@ func _settle_story_scroll(generation: int) -> void:
 	var settle_until: int = Time.get_ticks_msec() + 2000
 	while Time.get_ticks_msec() < settle_until:
 		await get_tree().process_frame
-		if generation != reveal_generation or skip_text_reveal:
+		if generation != reveal_generation:
+			return
+		if skip_text_reveal:
 			story_auto_scroll_active = false
 			return
 

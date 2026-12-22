@@ -2,7 +2,11 @@
   "start_scene_id": "scene_1_1",
   "story_basis": {
     "protagonist_id": "artem_sokolov",
-    "primary_goals": ["find_mila", "learn_mother_fate", "escape_city"],
+    "primary_goals": [
+      "find_mila",
+      "learn_mother_fate",
+      "escape_city"
+    ],
     "central_question": "Что важнее: выжить любой ценой или остаться человеком?"
   },
   "scenes": [
@@ -10,7 +14,7 @@
       "id": "scene_1_1",
       "chapter": "Глава 1. Последний урок",
       "title": "Последний урок",
-      "text": "В тот день всё началось не с сирен.\n\nНе с взрывов.\nНе с паники на улицах.\nНе с военных машин у перекрёстков.\n\nВсё началось с обычного школьного звонка.\n\nАртём сидел на последней парте и машинально рисовал в тетради карикатуру на учителя физики. До конца урока оставалось семь минут. За окном моросил дождь, батареи шипели, Даня рядом пытался списать домашку, а Лера через ряд переписывалась с кем-то, пряча телефон под рукавом.\n\nПотом в коридоре кто-то закричал.\n\nКрик оборвался резко, будто человеку закрыли рот ладонью.\n\nУчитель поднял голову.\n\n— Сидите тихо, — сказал он, хотя сам уже смотрел на дверь.\n\nТелефон Артёма завибрировал.\n\nСообщение от мамы:\n\n«Артём, где ты? Не иди домой. Найди Милу. Если кто-то укушен — не подходи.»",
+      "text": "В тот день всё началось не с сирен.\n\nНе с взрывов.\nНе с паники на улицах.\nНе с военных машин у перекрёстков.\n\nВсё началось с обычного школьного звонка. Он прозвучал на семь минут раньше времени.\n\nТы сидел на последней парте и машинально рисовал в тетради карикатуру на учителя физики. За окном моросил дождь, батареи шипели, Даня рядом пытался списать домашку, а Лера через ряд переписывалась с кем-то, пряча телефон под рукавом.\n\nПотом в коридоре кто-то закричал.\n\nКрик оборвался резко, будто человеку закрыли рот ладонью.\n\nУчитель поднял голову.\n\n— Сидите тихо, — сказал он, хотя сам уже смотрел на дверь.\n\nТвой телефон завибрировал.\n\nСообщение от мамы:\n\n«Артём, где ты? Не иди домой. Найди Милу. Если кто-то укушен — не подходи».\n\nМладшая сестра сегодня играла луну в школьном спектакле. Утром Мила заставила тебя трижды поклясться, что сядешь в первом ряду. На запястье до сих пор серебрилась краска. Вы вдвоём до полуночи вырезали из коробки полумесяц.",
       "conditions": [],
       "choices": [
         {"id":"message_mom","text":"Написать маме: «Что происходит?»","conditions":[],"effects":[{"type":"stat","target":"survival","value":1},{"type":"flag","target":"mother_clue","value":true}],"next":"scene_1_2","result_text":"Пальцы дрожали, пока ты набирал сообщение. Ответа не было."},
@@ -18,7 +22,10 @@
         {"id":"call_friends","text":"Позвать Даню и Леру.","conditions":[],"effects":[{"type":"stat","target":"trust_danya","value":1},{"type":"stat","target":"trust_lera","value":1}],"next":"scene_1_2","result_text":"Они сразу поняли: что-то не так."},
         {"id":"check_news","text":"Проверить новости.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1}],"next":"scene_1_2","result_text":"В ленте повторялось одно слово: карантин."},
         {"id":"stay_seated","text":"Остаться на месте.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":1}],"next":"scene_1_2","result_text":"Ты не стал подталкивать класс к панике."}
-      ]
+      ],
+      "background": "school",
+      "music": "school",
+      "sfx": "bell"
     },
     {
       "id": "scene_1_2",
@@ -32,7 +39,10 @@
         {"id":"grab_danya","text":"Схватить Даню и бежать к окну.","conditions":[],"effects":[{"type":"stat","target":"trust_danya","value":1},{"type":"stat","target":"fatigue","value":1}],"next":"scene_1_3","result_text":"Даня не отстал только потому, что ты держал его за рукав."},
         {"id":"call_exit","text":"Позвать всех к запасному выходу.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":1}],"next":"scene_1_3","result_text":"Несколько человек услышали тебя и побежали следом."},
         {"id":"hide_desk","text":"Спрятаться под партой.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":-1},{"type":"stat","target":"survival","value":1},{"type":"flag","target":"lera_with_player","value":false}],"next":"scene_1_4b","result_text":"Ты дождался тишины, но друзья исчезли."}
-      ]
+      ],
+      "background": "school",
+      "music": "escape",
+      "sfx": "impact"
     },
     {
       "id": "scene_1_3",
@@ -46,161 +56,779 @@
         {"id":"medical","text":"Идти в медкабинет.","conditions":[],"effects":[],"next":"scene_2_1c"},
         {"id":"library","text":"Спрятаться в библиотеке.","conditions":[],"effects":[{"type":"stat","target":"fatigue","value":-1}],"next":"scene_2_1d"},
         {"id":"help_girl","text":"Помочь девочке у шкафчиков.","dangerous":true,"conditions":[],"effects":[{"type":"stat","target":"humanity","value":2},{"type":"stat","target":"fatigue","value":1}],"next":"scene_2_1e"}
-      ]
+      ],
+      "background": "corridor",
+      "music": "escape",
+      "sfx": "steps"
     },
     {
-      "id":"scene_1_4b","chapter":"Глава 1. Последний урок","title":"После тишины","text":"Ты выбрался из-под парты, когда в классе остались только перевёрнутые стулья и тяжёлое дыхание за дверью. Даня и Лера ушли. Теперь до школьного двора пришлось добираться одному.","conditions":[],
-      "choices":[{"id":"escape_alone","text":"Пробраться к запасной лестнице.","conditions":[],"effects":[{"type":"flag","target":"hero_alone","value":true},{"type":"flag","target":"danya_in_group","value":false},{"type":"stat","target":"survival","value":2}],"next":"scene_2_2","result_text":"Школа осталась позади, но друзей рядом не было."}]
+      "id": "scene_1_4b",
+      "chapter": "Глава 1. Последний урок",
+      "title": "После тишины",
+      "text": "Ты выбрался из-под парты, когда в классе остались только перевёрнутые стулья и тяжёлое дыхание за дверью. Даня и Лера ушли. Теперь до школьного двора пришлось добираться одному.\n\nВозле доски валялся телефон с треснувшим экраном. Будильник на нём взял первую ноту, и сразу несколько пар ног за дверью сорвались с места. Ты замер, зажав рот ладонью. Телефон умолк. Ноги остановились.\n\nНа пожарную лестницу вела узкая фрамуга над последней партой. Пока ты возился со шпингалетом, внизу мелькнула знакомая красная куртка. Лера или просто кто-то из класса? Ты чуть не окликнул её. В последний миг вспомнил про будильник.",
+      "conditions": [],
+      "choices": [
+        {"id":"escape_alone","text":"Пробраться к запасной лестнице.","conditions":[],"effects":[{"type":"flag","target":"hero_alone","value":true},{"type":"flag","target":"danya_in_group","value":false},{"type":"stat","target":"survival","value":2}],"next":"school_bus","result_text":"Школа осталась позади, но друзей рядом не было."}
+      ],
+      "background": "school",
+      "music": "escape"
     },
     {
-      "id":"scene_2_1a","chapter":"Глава 2. Побег","title":"Главный вход","text":"У главного входа люди давили друг друга у запертых створок. Ты заметил боковую дверь охраны и повёл остальных туда, пока толпа смотрела в другую сторону.","conditions":[],
-      "choices":[
-        {"id":"guard_door","text":"Взломать боковую дверь стулом.","dangerous":true,"conditions":[],"effects":[{"type":"stat","target":"fatigue","value":1},{"type":"stat","target":"survival","value":2}],"next":"scene_2_2"},
-        {"id":"help_crowd","text":"Сначала открыть створку для остальных.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":2},{"type":"stat","target":"fatigue","value":1}],"next":"scene_2_2"}
-      ]
+      "id": "scene_2_1a",
+      "chapter": "Глава 2. Побег",
+      "title": "Главный вход",
+      "text": "У главного входа люди давили друг друга у запертых створок. Ты заметил боковую дверь охраны и показал на неё друзьям. Старая дверь едва держалась на петлях. Из ручки торчал острый край разбитого стекла.",
+      "conditions": [],
+      "choices": [
+        {"id":"guard_door","text":"Взломать боковую дверь стулом.","dangerous":true,"conditions":[],"effects":[{"type":"stat","target":"fatigue","value":1},{"type":"stat","target":"survival","value":2},{"type":"health","value":"wounded"}],"next":"school_bus","result_text":"На ручке остался осколок стекла. Рукав быстро намок до локтя."},
+        {"id":"help_crowd","text":"Сначала открыть створку для остальных.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":2},{"type":"stat","target":"fatigue","value":1}],"next":"school_bus"}
+      ],
+      "background": "town",
+      "music": "escape"
     },
     {
-      "id":"scene_2_1b","chapter":"Глава 2. Побег","title":"Столовая","text":"В столовой пахло супом, мокрой одеждой и страхом. Повариха пыталась закрыть окно металлическим противнем. Несколько младшеклассников прятались под столами.\n\nНа раздаче остались бутылки воды, хлеб и шоколадки.\n\nДаня посмотрел на тебя:\n\n— Нам надо взять еду.\n\nЛера тихо сказала:\n\n— А им что оставим?","conditions":[],
-      "choices":[
-        {"id":"take_some","text":"Взять немного еды.","conditions":[],"effects":[{"type":"add_item","target":"water"},{"type":"add_item","target":"bar"},{"type":"stat","target":"humanity","value":1},{"type":"flag","target":"food_stock","value":true}],"next":"scene_2_2"},
-        {"id":"take_all","text":"Забрать всё, что влезет.","conditions":[],"effects":[{"type":"add_item","target":"water"},{"type":"add_item","target":"bar"},{"type":"add_item","target":"canned_food"},{"type":"stat","target":"humanity","value":-1},{"type":"stat","target":"trust_danya","value":-1},{"type":"flag","target":"food_stock","value":true}],"next":"scene_2_2"},
-        {"id":"give_food","text":"Отдать еду младшим.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":2},{"type":"stat","target":"trust_danya","value":1},{"type":"stat","target":"hunger","value":1}],"next":"scene_2_2"},
-        {"id":"help_cook","text":"Помочь поварихе закрыть окно.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":1},{"type":"add_item","target":"knife"}],"next":"scene_2_2"}
-      ]
+      "id": "scene_2_1b",
+      "chapter": "Глава 2. Побег",
+      "title": "Столовая",
+      "text": "В столовой пахло супом, мокрой одеждой и страхом. Повариха пыталась закрыть окно металлическим противнем. Несколько младшеклассников прятались под столами.\n\nНа раздаче остались бутылки воды, хлеб и шоколадки.\n\nДаня посмотрел на тебя:\n\n— Нам надо взять еду.\n\nЛера тихо сказала:\n\n— А им что оставим?",
+      "conditions": [],
+      "choices": [
+        {"id":"take_some","text":"Взять немного еды.","conditions":[],"effects":[{"type":"add_item","target":"water"},{"type":"add_item","target":"bar"},{"type":"stat","target":"humanity","value":1},{"type":"flag","target":"food_stock","value":true}],"next":"school_bus"},
+        {"id":"take_all","text":"Забрать всё, что влезет.","conditions":[],"effects":[{"type":"add_item","target":"water"},{"type":"add_item","target":"bar"},{"type":"add_item","target":"canned_food"},{"type":"stat","target":"humanity","value":-1},{"type":"stat","target":"trust_danya","value":-1},{"type":"flag","target":"food_stock","value":true}],"next":"school_bus"},
+        {"id":"give_food","text":"Отдать еду младшим.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":2},{"type":"stat","target":"trust_danya","value":1},{"type":"stat","target":"hunger","value":1}],"next":"school_bus"},
+        {"id":"help_cook","text":"Помочь поварихе закрыть окно.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":1},{"type":"add_item","target":"knife"}],"next":"school_bus"}
+      ],
+      "background": "corridor",
+      "music": "escape"
     },
     {
-      "id":"scene_2_1c","chapter":"Глава 2. Побег","title":"Медкабинет","text":"Дверь медкабинета была приоткрыта.\n\nВнутри мигала лампа. На полу валялись бинты, градусники и перевёрнутая кушетка. За ширмой кто-то тихо стонал.\n\nЛера подняла палец к губам.\n\n— Тише.\n\nНа столе лежала аптечка. Рядом — фонарик и пачка батареек.","conditions":[],
-      "choices":[
-        {"id":"take_medkit","text":"Взять аптечку.","conditions":[],"effects":[{"type":"add_item","target":"medkit"},{"type":"flag","target":"medicine_stock","value":true}],"next":"scene_2_2"},
-        {"id":"take_bandage_light","text":"Взять бинт и фонарик.","conditions":[],"effects":[{"type":"add_item","target":"bandage"},{"type":"add_item","target":"flashlight"}],"next":"scene_2_2"},
+      "id": "scene_2_1c",
+      "chapter": "Глава 2. Побег",
+      "title": "Медкабинет",
+      "text": "Дверь медкабинета была приоткрыта.\n\nВнутри мигала лампа. На полу валялись бинты, градусники и перевёрнутая кушетка. За ширмой кто-то тихо стонал.\n\nЛера подняла палец к губам.\n\n— Тише.\n\nНа столе лежала аптечка. Рядом — фонарик и пачка батареек.",
+      "conditions": [],
+      "choices": [
+        {"id":"take_medkit","text":"Взять аптечку.","conditions":[],"effects":[{"type":"add_item","target":"medkit"},{"type":"flag","target":"medicine_stock","value":true}],"next":"school_bus"},
+        {"id":"take_bandage_light","text":"Взять бинт и фонарик.","conditions":[],"effects":[{"type":"add_item","target":"bandage"},{"type":"add_item","target":"flashlight"}],"next":"school_bus"},
         {"id":"check_curtain","text":"Проверить, кто за ширмой.","dangerous":true,"conditions":[],"effects":[{"type":"stat","target":"humanity","value":1}],"next":"scene_2_1c_1"},
-        {"id":"leave_medical","text":"Быстро уйти.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1}],"next":"scene_2_2"}
+        {"id":"leave_medical","text":"Быстро уйти.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1}],"next":"school_bus"}
+      ],
+      "background": "corridor",
+      "music": "escape"
+    },
+    {
+      "id": "scene_2_1c_1",
+      "chapter": "Глава 2. Побег",
+      "title": "За ширмой",
+      "text": "За ширмой лежала школьная медсестра. Она была ранена, но в сознании. Медсестра протянула тебе бинт и прошептала, что укушенных увозили в городскую больницу ещё до начала паники.",
+      "conditions": [],
+      "choices": [
+        {"id":"help_nurse","text":"Подать ей воду с тумбочки и забрать бинт.","conditions":[],"effects":[{"type":"add_item","target":"bandage"},{"type":"flag","target":"hospital_truth","value":true},{"type":"stat","target":"humanity","value":1}],"next":"school_bus"}
+      ],
+      "background": "corridor",
+      "music": "escape"
+    },
+    {
+      "id": "scene_2_1d",
+      "chapter": "Глава 2. Побег",
+      "title": "Библиотека",
+      "text": "За тяжёлой дверью библиотеки было тихо. Вы перевели дыхание и нашли схему служебных выходов, приклеенную к столу библиотекаря.",
+      "conditions": [],
+      "choices": [
+        {"id":"use_map","text":"Запомнить путь через архив.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1},{"type":"flag","target":"map","value":true}],"next":"school_bus"}
+      ],
+      "background": "corridor",
+      "music": "escape"
+    },
+    {
+      "id": "scene_2_1e",
+      "chapter": "Глава 2. Побег",
+      "title": "Девочка у шкафчиков",
+      "text": "Девочка не отпускала медведя и не могла назвать своё имя. Вы довели её до учительской, где несколько взрослых укрепляли дверь. Один из учителей пообещал вывести младших во двор. Только после этого вы побежали к выходу.",
+      "conditions": [],
+      "choices": [
+        {"id":"leave_safe","text":"Передать девочку учителям и уходить.","conditions":[],"effects":[{"type":"stat","target":"trust_danya","value":1},{"type":"flag","target":"helped_girl","value":true}],"next":"school_bus"}
+      ],
+      "background": "corridor",
+      "music": "escape"
+    },
+    {
+      "id": "school_bus",
+      "chapter": "Глава 2. Побег",
+      "title": "Под жёлтым автобусом",
+      "text": "У школьных ворот жёлтый автобус врезался в ограду. Под задним колесом торчал обрывок белой рубашки.\n\nТы присел. Водитель лежал на животе и одним пальцем подманивал тебя. Из-под автобуса было видно всю улицу на уровне ботинок. Десятки ног в мокрых брюках медленно брели к машине с воющей сигнализацией.\n\n— Им бы только слушать, — прошептал водитель. — Видишь трамвай? Вожатая забирает всех, кто добежит. Только как им добежать?\n\nВ трамвае через дорогу женщина в оранжевой жилетке показывала на часы. На ступеньках школы топтался целый класс. У тебя под рукой оказался шнур, свисавший с водительского места. На конце болталось кольцо ручного звонка.",
+      "conditions": [],
+      "choices": [
+        {"id":"ring_bus","text":"Дёрнуть за шнур и спрятаться под автобусом.","conditions":[],"effects":[{"type":"flag","target":"children_boarded","value":true},{"type":"stat","target":"humanity","value":1},{"type":"stat","target":"fatigue","value":1}],"next":"tram","result_text":"Звон ударил по ушам. Ботинки зашлёпали мимо твоего лица. Когда ты выполз с другой стороны, дети уже садились."},
+        {"id":"yard","text":"Провести класс через служебный двор.","conditions":[{"type":"flag","target":"map","value":true}],"effects":[{"type":"flag","target":"children_boarded","value":true},{"type":"stat","target":"survival","value":1}],"next":"tram","result_text":"На схеме был проход за котельной. Вы вывели детей прямо к задней площадке.","hide_when_unavailable":true},
+        {"id":"dash","text":"Уйти к трамваю, пока воет сигнализация.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1},{"type":"stat","target":"humanity","value":-1}],"next":"tram","result_text":"Ты успел. А вот дети так и остались под козырьком школы."}
+      ],
+      "background": "town",
+      "music": "escape",
+      "sfx": "rain",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"hero_alone","value":true}],"text":"Сквозь стёкла ты увидел Даню и Леру. Они не ушли. Они искали тебя вдоль забора. Ты показал им на трамвай."},
+        {"conditions":[{"type":"flag","target":"hero_alone","value":false}],"text":"Даня придерживал заднюю дверь автобуса, чтобы она не хлопала на ветру. Лера уже показывала детям, куда бежать."}
       ]
     },
     {
-      "id":"scene_2_1c_1","chapter":"Глава 2. Побег","title":"За ширмой","text":"За ширмой лежала школьная медсестра. Она была ранена, но в сознании. Медсестра протянула тебе бинт и прошептала, что укушенных увозили в городскую больницу ещё до начала паники.","conditions":[],
-      "choices":[{"id":"help_nurse","text":"Оставить ей воду и забрать бинт.","conditions":[],"effects":[{"type":"add_item","target":"bandage"},{"type":"flag","target":"hospital_truth","value":true},{"type":"stat","target":"humanity","value":1}],"next":"scene_2_2"}]
-    },
-    {
-      "id":"scene_2_1d","chapter":"Глава 2. Побег","title":"Библиотека","text":"За тяжёлой дверью библиотеки было тихо. Вы перевели дыхание и нашли схему служебных выходов, приклеенную к столу библиотекаря.","conditions":[],
-      "choices":[{"id":"use_map","text":"Запомнить путь через архив.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1}],"next":"scene_2_2"}]
-    },
-    {
-      "id":"scene_2_1e","chapter":"Глава 2. Побег","title":"Девочка у шкафчиков","text":"Девочка не отпускала медведя и не могла назвать своё имя. Вы довели её до учительской, где несколько взрослых укрепляли дверь. Только после этого побежали к выходу.","conditions":[],
-      "choices":[{"id":"leave_safe","text":"Передать девочку учителям и уходить.","conditions":[],"effects":[{"type":"stat","target":"trust_danya","value":1}],"next":"scene_2_2"}]
-    },
-    {
-      "id":"scene_2_2","chapter":"Глава 2. Побег","title":"Побег из школы","text":"Вы выбрались во внутренний двор школы.\n\nДождь стал сильнее. Асфальт блестел, будто его покрыли маслом. У ворот толпились люди, но никто уже не понимал, кто пытается войти, а кто выбраться.\n\nГде-то рядом завыла автомобильная сигнализация.\n\nЛера посмотрела на тебя.\n\n— Куда теперь?\n\nТы достал телефон. Связь прыгала. Последнее сообщение от мамы всё ещё висело на экране:\n\n«Найди Милу.»\n\nМила училась в начальной школе в четырёх кварталах отсюда.\n\nДом был ближе.\n\nБольница — дальше всех.","conditions":[],
-      "choices":[
-        {"id":"go_home","text":"Идти домой.","conditions":[],"effects":[],"next":"scene_3_1a"},
-        {"id":"go_mila","text":"Идти в начальную школу за Милой.","conditions":[],"effects":[],"next":"scene_3_1b"},
-        {"id":"go_hospital","text":"Идти в больницу к матери.","conditions":[],"effects":[],"next":"scene_3_1c"},
-        {"id":"find_shelter","text":"Сначала найти безопасное место.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1}],"next":"scene_4_1"}
+      "id": "tram",
+      "chapter": "Глава 2. Побег",
+      "title": "Рейс без номера",
+      "text": "Лера втащила тебя в вагон за воротник. Даня с таким облегчением выругался, что даже водительница улыбнулась. Через несколько секунд трамвай качнулся, и школьный забор поплыл назад.\n\nНа поручнях висели бумажные полоски с именами. Водительница, тётя Зина, велела каждому написать своё и место, где его будут искать.\n\n— Первый вагон пустили до станции. Он должен был вернуться за второй группой к четырём. Сейчас уже полпятого.\n\nОна дала тебе короткий карандаш. На обороте одной из полосок знакомым почерком было выведено «Соколова, врач». У буквы «в» длинная петля, как на сотне записок про суп в холодильнике.\n\nМеста на бумажке хватало ещё на одну строчку.",
+      "conditions": [],
+      "choices": [
+        {"id":"note_mila","text":"«Мила, стучи как дома. Я услышу».","conditions":[],"effects":[{"type":"flag","target":"note_mila","value":true},{"type":"stat","target":"trust_mila","value":1},{"type":"flag","target":"hero_alone","value":false},{"type":"flag","target":"danya_in_group","value":true},{"type":"flag","target":"lera_with_player","value":true}],"next":"scene_2_2","result_text":"Три коротких, пауза, ещё два. Так вы просились друг к другу в комнату, когда родители думали, что вы спите."},
+        {"id":"note_wagon","text":"«Кто видел первый вагон? Ответ в депо».","conditions":[],"effects":[{"type":"flag","target":"wagon_clue","value":true},{"type":"stat","target":"survival","value":1},{"type":"flag","target":"hero_alone","value":false},{"type":"flag","target":"danya_in_group","value":true},{"type":"flag","target":"lera_with_player","value":true}],"next":"scene_2_2","result_text":"Тётя Зина переписала вопрос на путевой лист. Его передадут следующей смене."}
+      ],
+      "background": "town",
+      "music": "shelter",
+      "sfx": "train",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"helped_girl","value":true},{"type":"flag","target":"children_boarded","value":true}],"text":"В проходе девочка с плюшевым медведем показала тебе свою полоску. «Соня». Вот как её зовут."}
       ]
     },
     {
-      "id":"scene_3_1a","chapter":"Глава 3. Город","title":"Дом","text":"Подъезд встретил вас запахом сырости и открытой дверью лифта. Квартира была пуста. На кухонном столе лежали ключ от дачи и семейная фотография, а на холодильнике мама оставила записку: «Если связь пропадёт — старая станция».","conditions":[],
-      "choices":[
-        {"id":"take_family_things","text":"Взять ключ и фотографию.","conditions":[],"effects":[{"type":"add_item","target":"dacha_key"},{"type":"add_item","target":"family_photo"},{"type":"flag","target":"station_clue","value":true},{"type":"stat","target":"humanity","value":1}],"next":"scene_4_1"},
-        {"id":"search_supplies","text":"Обыскать кладовку и уходить.","conditions":[],"effects":[{"type":"add_item","target":"water"},{"type":"add_item","target":"crowbar"},{"type":"stat","target":"survival","value":1}],"next":"scene_4_1"}
+      "id": "scene_2_2",
+      "chapter": "Глава 2. Побег",
+      "title": "Побег из школы",
+      "text": "На перекрёстке подстанция хлопнула, будто лопнул огромный воздушный шар. Свет в салоне погас. По инерции трамвай докатился до стрелки и встал.\n\n— Ночевать приходите в депо, — сказала Зина, раскрывая двери вручную. — Идите вдоль рельсов до кирпичной башни. Сторож там свой. К темноте постараюсь собрать всех, кого развезла по району.\n\nНа бумажной полоске с маминой фамилией ты заметил мелкую пометку. Она уже была здесь в половине второго. Почти за полтора часа до звонка.\n\nНачальная школа была за сквером. Дом, куда мама просила не ходить, совсем рядом. Если перейти мост, можно добраться до её больницы. Сумерки уже сгущались. До темноты вы успеете только в одно место.",
+      "conditions": [],
+      "choices": [
+        {"id":"go_home","text":"Идти домой.","conditions":[],"effects":[{"type":"flag","target":"hero_alone","value":false},{"type":"flag","target":"danya_in_group","value":true},{"type":"flag","target":"lera_with_player","value":true}],"next":"scene_3_1a"},
+        {"id":"go_mila","text":"Идти в начальную школу за Милой.","conditions":[],"effects":[{"type":"flag","target":"hero_alone","value":false},{"type":"flag","target":"danya_in_group","value":true},{"type":"flag","target":"lera_with_player","value":true}],"next":"scene_3_1b"},
+        {"id":"go_hospital","text":"Идти в больницу к матери.","conditions":[],"effects":[{"type":"flag","target":"hero_alone","value":false},{"type":"flag","target":"danya_in_group","value":true},{"type":"flag","target":"lera_with_player","value":true}],"next":"scene_3_1c"},
+        {"id":"find_shelter","text":"Сначала найти безопасное место.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1},{"type":"flag","target":"hero_alone","value":false},{"type":"flag","target":"danya_in_group","value":true},{"type":"flag","target":"lera_with_player","value":true}],"next":"tower"}
+      ],
+      "background": "town",
+      "music": "escape",
+      "sfx": "phone"
+    },
+    {
+      "id": "scene_3_1a",
+      "chapter": "Глава 3. Город",
+      "title": "Дом",
+      "text": "Подъезд встретил вас запахом сырости и открытой дверью лифта. Квартира была пуста. На кухонном столе лежали ключ от дачи и семейная фотография, а на холодильнике мама оставила записку: «Если связь пропадёт — старая станция».\n\nПод запиской магнитом был прижат школьный билет на сегодняшний спектакль. Первый ряд, места восемь и девять. Мама всё-таки выменяла смену, хотя вчера предупредила Милу, что прийти не сможет.\n\nИз комнаты послышалось покашливание. Вы застыли, пока не поняли, что это сосед за стеной. Как каждую осень, ровно в пять он вышел на балкон курить. Ты хотел окликнуть его, но снизу отозвалось сразу несколько хриплых голосов.\n\nКто-то уже поднимался по лестнице. Даня открыл окно на общую лоджию. Времени оставалось на один ящик.",
+      "conditions": [],
+      "choices": [
+        {"id":"take_family_things","text":"Взять ключ и фотографию.","conditions":[],"effects":[{"type":"add_item","target":"dacha_key"},{"type":"add_item","target":"family_photo"},{"type":"flag","target":"station_clue","value":true},{"type":"stat","target":"humanity","value":1}],"next":"underpass"},
+        {"id":"search_supplies","text":"Обыскать кладовку и уходить.","conditions":[],"effects":[{"type":"add_item","target":"water"},{"type":"add_item","target":"crowbar"},{"type":"stat","target":"survival","value":1}],"next":"underpass"}
+      ],
+      "background": "home",
+      "music": "escape"
+    },
+    {
+      "id": "scene_3_1b",
+      "chapter": "Глава 3. Город",
+      "title": "Начальная школа",
+      "text": "Начальная школа стояла с распахнутыми дверями. В актовом зале плакали дети. Мила пряталась за сценой и узнала тебя по голосу. Между вами и выходом бродил заражённый охранник.\n\nОт серебряной луны осталась узкая дуга. Мила держала её над головами двух первоклашек, будто под ней нельзя было найти их в темноте. Из кулис тянулась верёвка к тяжёлому занавесу. Если опустить его, охранник на несколько секунд потеряет вас из виду.\n\n— Я на счёт три, — одними губами сказала Лера.\n\nУ сторожа на поясе висела целая связка ключей. Они позвякивали с каждым шагом, и он всё оборачивался, пытаясь поймать того, кто шёл за ним. За сценой виднелась маленькая зелёная дверь с нарисованной кисточкой.",
+      "conditions": [],
+      "choices": [
+        {"id":"save_mila_together","text":"Отвлечь охранника и вывести Милу.","risky":true,"conditions":[],"effects":[{"type":"flag","target":"mila_found","value":true},{"type":"flag","target":"mila_saved","value":true},{"type":"stat","target":"trust_mila","value":3},{"type":"stat","target":"humanity","value":2},{"type":"stat","target":"fatigue","value":1}],"next":"underpass","critical_result_text":"Ты не смог добежать до Милы.","result_text":"Занавес рухнул. Вы выскочили через гримёрную вместе с детьми. У калитки их подхватила учительница. Мила вцепилась в твой рукав."},
+        {"id":"save_mila_quiet","text":"Провести Милу через подсобный коридор.","conditions":[{"type":"stat_min","target":"survival","value":2,"reason":"нужно выживание не ниже 2"}],"effects":[{"type":"flag","target":"mila_found","value":true},{"type":"flag","target":"mila_saved","value":true},{"type":"stat","target":"trust_mila","value":2},{"type":"stat","target":"survival","value":1}],"next":"underpass","result_text":"В гримёрной нашёлся выход на улицу. Ты передал малышей учительнице и взял Милу за руку. Она сжала её так, что хрустнули пальцы."},
+        {"id":"leave_school","text":"Не рисковать и уйти.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":-2},{"type":"stat","target":"survival","value":2},{"type":"flag","target":"left_mila","value":true}],"next":"underpass","result_text":"Голос Милы ещё долго звучал в памяти."}
+      ],
+      "background": "stage",
+      "music": "escape"
+    },
+    {
+      "id": "scene_3_1c",
+      "chapter": "Глава 3. Город",
+      "title": "Больница",
+      "text": "Приёмное отделение было разгромлено. В кабинете матери ты нашёл папку с пометкой «Нулевая группа» и запись на диктофоне: заражение началось раньше официальных сообщений, а военные собирали выживших у старой станции.\n\nИз соседнего бокса позвали по имени.\n\n— Соколова? Сделайте потише, пожалуйста.\n\nМужчина с перебинтованной головой принял тебя за маму. В ногах у него орал крошечный телевизор. На экране бежала строка, запрещавшая покидать дома. Ты выдернул вилку. Стало слышно, как мужчина шепчет номера трамвайных остановок.\n\n— Я их возил. Велели никого больше не брать. А она села прямо на рельсы передо мной. В белом халате. Под таким дождём!\n\nВ конце коридора с грохотом упала каталка. Удерживать дверь Лере становилось всё труднее.",
+      "conditions": [],
+      "choices": [
+        {"id":"take_documents","text":"Забрать документы матери.","conditions":[],"effects":[{"type":"add_item","target":"mother_docs"},{"type":"flag","target":"hospital_truth","value":true},{"type":"flag","target":"station_clue","value":true},{"type":"stat","target":"survival","value":1}],"next":"underpass"},
+        {"id":"help_patient","text":"Сначала помочь раненому пациенту.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":2},{"type":"add_item","target":"bandage"},{"type":"flag","target":"hospital_truth","value":true}],"next":"underpass"},
+        {"id":"leave_hospital","text":"Уйти, пока коридор свободен.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1}],"next":"underpass"}
+      ],
+      "background": "hospital",
+      "music": "escape",
+      "sfx": "radio"
+    },
+    {
+      "id": "tower",
+      "chapter": "Глава 3. Город",
+      "title": "Часовая башня",
+      "text": "Рельсы привели вас к кирпичной башне раньше, чем зажглись фонари. Сторож с обмотанной шарфом щекой открыл форточку. Из-за его плеча донёсся запах растворимого кофе.\n\n— Зина просила пускать, — согласился он. — Да ключ от калитки у неё и остался. Идите в обход, через тоннель. А я вам сверху посвечу.\n\nНа башне зажёгся прожектор. В круге света завозились люди, до сих пор казавшиеся кучей старой спецодежды. Лера втянула голову в плечи.\n\nНа бетонном уступе под окном стояла сумка дежурного. Сторож попытался подтянуть её к себе шваброй. Ручки оборвались, и вам под ноги посыпалось содержимое.",
+      "conditions": [],
+      "choices": [
+        {"id":"take_lamp","text":"Подобрать фонарь и вернуть сумку.","conditions":[],"effects":[{"type":"add_item","target":"flashlight"},{"type":"stat","target":"survival","value":1}],"next":"underpass","result_text":"Сторож показал большой палец. Свет с башни пополз в сторону, увлекая за собой тени."},
+        {"id":"ask_supper","text":"Попросить поделиться ужином.","conditions":[],"effects":[{"type":"add_item","target":"canned_food"},{"type":"stat","target":"fatigue","value":-1}],"next":"underpass","result_text":"Из форточки прилетел свёрток. На газете, в которую он был завёрнут, крупно значилось «Артисты младшей школы»."}
+      ],
+      "background": "depot",
+      "music": "shelter",
+      "sfx": "steps"
+    },
+    {
+      "id": "underpass",
+      "chapter": "Глава 3. Город",
+      "title": "Подземный переход",
+      "text": "К вечеру вы добрались до последнего перехода перед депо. Снаружи вход завалило пустыми ящиками. Внизу шумела вода. Она лилась по ступеням и уходила в чёрный проём под рельсами.\n\n— Могу первым, — предложил Даня. — Я здесь в музыкалку ходил. Вдоль стены есть перила до самого выхода.\n\nНа третьей ступеньке он запнулся. Под ногой оказался скрипичный футляр. Даня наклонился, провёл пальцем по наклейке и вдруг сел прямо в воду.\n\n— У нас таких два было на весь класс. Один у меня. А второй у Пашки.\n\nЗа поворотом что-то плеснуло. Мокрое дыхание эхом отдалось под сводом.",
+      "conditions": [],
+      "choices": [
+        {"id":"shine","text":"Осветить тоннель фонарём.","conditions":[{"type":"has_item","target":"flashlight"}],"effects":[{"type":"flag","target":"pasha","value":true},{"type":"stat","target":"trust_danya","value":2}],"next":"platform_depot","result_text":"Луч выхватил Пашку на трубе. Дане пришлось уговаривать его спрыгнуть. Последние метры они бежали в обнимку."},
+        {"id":"call_pasha","text":"Попросить Даню насвистеть их партию.","conditions":[],"effects":[{"type":"flag","target":"pasha","value":true},{"type":"stat","target":"humanity","value":1},{"type":"stat","target":"trust_danya","value":1},{"type":"health","value":"wounded"}],"next":"platform_depot","result_text":"В темноте кто-то робко продолжил мелодию. Вы вытащили Пашку из воды. О перила ты распорол ладонь."},
+        {"id":"cross_fast","text":"Взять Даню за руку и идти вдоль стены.","conditions":[],"effects":[{"type":"stat","target":"trust_danya","value":-1},{"type":"stat","target":"survival","value":1}],"next":"platform_depot","result_text":"Вы шли на ощупь. У выхода Даня поставил футляр на сухую ступеньку и отвернулся."}
+      ],
+      "background": "town",
+      "music": "escape",
+      "sfx": "steps",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"mila_found","value":true}],"text":"Мила дёрнула тебя за куртку. «Там кто-то плачет. Слышишь?»"}
       ]
     },
     {
-      "id":"scene_3_1b","chapter":"Глава 3. Город","title":"Начальная школа","text":"Начальная школа стояла с распахнутыми дверями. В актовом зале плакали дети. Мила пряталась за сценой и узнала тебя по голосу. Между вами и выходом бродил заражённый охранник.","conditions":[],
-      "choices":[
-        {"id":"save_mila_together","text":"Отвлечь охранника и вывести Милу.","dangerous":true,"risky":true,"conditions":[],"effects":[{"type":"flag","target":"mila_found","value":true},{"type":"flag","target":"mila_saved","value":true},{"type":"stat","target":"trust_mila","value":3},{"type":"stat","target":"humanity","value":2},{"type":"stat","target":"fatigue","value":1}],"next":"scene_4_1","critical_result_text":"Ты не смог добежать до Милы."},
-        {"id":"save_mila_quiet","text":"Провести Милу через подсобный коридор.","conditions":[{"type":"stat_min","target":"survival","value":2}],"effects":[{"type":"flag","target":"mila_found","value":true},{"type":"flag","target":"mila_saved","value":true},{"type":"stat","target":"trust_mila","value":2},{"type":"stat","target":"survival","value":1}],"next":"scene_4_1"},
-        {"id":"leave_school","text":"Не рисковать и уйти.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":-2},{"type":"stat","target":"survival","value":2}],"next":"scene_4_1","result_text":"Голос Милы ещё долго звучал в памяти."}
+      "id": "platform_depot",
+      "chapter": "Глава 3. Город",
+      "title": "Список на стекле",
+      "text": "В депо под жестяной крышей стоял единственный вагон. На запотевших окнах кто-то пальцем написал фамилии. Под каждой оставили место для галочки. Тётя Зина шла вдоль борта, сверяя надписи со своими бумажными полосками.\n\n— Первый не доехал. В последний раз его слышали возле больницы. Говорят, пошёл по старой ветке. У диспетчера на станции должно быть записано, куда.\n\nНа самом последнем стекле ты увидел свою фамилию. Соколовых было трое. Зина протянула тебе лоскут чистой ткани и попросила отмечать только тех, кого видел собственными глазами.\n\nЗа спиной уже ждали с десяток человек. Каждый пытался разглядеть через твоё плечо нужную строчку. Стекло медленно высыхало.",
+      "conditions": [],
+      "choices": [
+        {"id":"copy_names","text":"Переписать все фамилии на оборот карты.","conditions":[],"effects":[{"type":"flag","target":"list","value":true},{"type":"stat","target":"humanity","value":1},{"type":"stat","target":"fatigue","value":1},{"type":"stat","target":"hunger","value":1}],"next":"scene_4_1","result_text":"К последней фамилии свело пальцы. Зина сунула карту тебе под куртку. «Не потеряй. Это теперь единственный экземпляр»."},
+        {"id":"own_names","text":"Отметить своих и занять место у печки.","conditions":[],"effects":[{"type":"stat","target":"fatigue","value":-1},{"type":"stat","target":"hunger","value":1}],"next":"scene_4_1","result_text":"Пока грелись ботинки, ты успел немного вздремнуть. Когда открыл глаза, на стекле остались только разводы."}
+      ],
+      "background": "depot",
+      "music": "shelter",
+      "sfx": "rain",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"wagon_clue","value":true}],"text":"Зина передала тебе ответ с путевого листа. «Вагон № 17. Искать на восьмом пути»."}
       ]
     },
     {
-      "id":"scene_3_1c","chapter":"Глава 3. Город","title":"Больница","text":"Приёмное отделение было разгромлено. В кабинете матери ты нашёл папку с пометкой «Нулевая группа» и запись на диктофоне: заражение началось раньше официальных сообщений, а военные собирали выживших у старой станции.","conditions":[],
-      "choices":[
-        {"id":"take_documents","text":"Забрать документы матери.","conditions":[],"effects":[{"type":"add_item","target":"mother_docs"},{"type":"flag","target":"hospital_truth","value":true},{"type":"flag","target":"station_clue","value":true},{"type":"stat","target":"survival","value":1}],"next":"scene_4_1"},
-        {"id":"help_patient","text":"Сначала помочь раненому пациенту.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":2},{"type":"add_item","target":"bandage"},{"type":"flag","target":"hospital_truth","value":true}],"next":"scene_4_1"},
-        {"id":"leave_hospital","text":"Уйти, пока коридор свободен.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1}],"next":"scene_4_1"}
-      ]
-    },
-    {
-      "id":"scene_4_1","chapter":"Глава 4. Ночь","title":"Первый привал","type":"camp","camp":true,"text":"Ночь пришла слишком быстро.\n\nГород за окнами горел пятнами: где-то мигали фары брошенных машин, где-то плясал огонь, где-то ещё работали фонари, будто ничего не случилось.\n\nВы нашли временное убежище.\n\nНо суть была одна.\n\nВпервые за день стало тихо.\n\nИ именно в этой тишине стало страшнее всего.","conditions":[],
-      "choices":[
+      "id": "scene_4_1",
+      "chapter": "Глава 4. Ночь",
+      "title": "Первый привал",
+      "type": "camp",
+      "camp": true,
+      "text": "Сторож пустил вас в комнату отдыха. На верёвке у печки сохли чужие носки. На столе остывал чай в гранёных стаканах. С каждой каплей, падавшей из дырявого потолка в ведро, Даня вздрагивал всё меньше.\n\nДо твоего дежурства оставалось три часа.",
+      "conditions": [],
+      "choices": [
         {"id":"camp_sleep","text":"Поспать","conditions":[],"effects":[{"type":"stat","target":"fatigue","value":-2}],"next":"scene_4_2","result_text":"Несколько часов сна вернули способность ясно думать."},
-        {"id":"camp_eat","text":"Поесть","conditions":[{"type":"any","reason":"в рюкзаке нет еды","conditions":[{"type":"has_item","target":"bar"},{"type":"has_item","target":"canned_food"}]}],"effects":[{"type":"consume_food"}],"next":"scene_4_2"},
-        {"id":"camp_heal","text":"Обработать раны","conditions":[{"type":"any","reason":"нет подходящих медикаментов","conditions":[{"type":"has_item","target":"bandage"},{"type":"has_item","target":"medkit"}]},{"type":"any","reason":"Артём не ранен","conditions":[{"type":"health","value":"wounded"},{"type":"health","value":"critical"}]}],"effects":[{"type":"heal_best"}],"next":"scene_4_2"},
+        {"id":"camp_eat","text":"Поесть","conditions":[{"type":"any","reason":"в рюкзаке нет еды","conditions":[{"type":"has_item","target":"bar"},{"type":"has_item","target":"canned_food"}]},{"type":"stat_min","target":"hunger","value":1,"reason":"Артём не голоден"}],"effects":[{"type":"consume_food"}],"next":"scene_4_2"},
+        {"id":"camp_heal","text":"Обработать раны","conditions":[{"type":"any","reason":"Артём не ранен","conditions":[{"type":"health","value":"wounded"},{"type":"health","value":"critical"}]},{"type":"any","reason":"нет подходящих медикаментов","conditions":[{"type":"all","conditions":[{"type":"has_item","target":"bandage"},{"type":"health","value":"wounded"}]},{"type":"has_item","target":"medkit"}]}],"effects":[{"type":"heal_best"}],"next":"scene_4_2"},
         {"id":"camp_talk_danya","text":"Поговорить с Даней","hide_when_unavailable":true,"conditions":[{"type":"flag","target":"danya_in_group","value":true},{"type":"flag","target":"danya_alive","value":true},{"type":"flag","target":"camp_talk_danya","value":false}],"effects":[{"type":"flag","target":"camp_talk_danya","value":true}],"next":"scene_4_1d"},
         {"id":"camp_talk_lera","text":"Поговорить с Лерой","hide_when_unavailable":true,"conditions":[{"type":"flag","target":"lera_with_player","value":true},{"type":"flag","target":"lera_alive","value":true},{"type":"flag","target":"camp_talk_lera","value":false}],"effects":[{"type":"flag","target":"camp_talk_lera","value":true}],"next":"scene_4_1l"},
         {"id":"camp_talk_mila","text":"Поговорить с Милой","hide_when_unavailable":true,"conditions":[{"type":"flag","target":"mila_found","value":true},{"type":"flag","target":"camp_talk_mila","value":false}],"effects":[{"type":"flag","target":"camp_talk_mila","value":true}],"next":"scene_4_1m"},
-        {"id":"camp_phone","text":"Проверить телефон","conditions":[],"effects":[{"type":"flag","target":"station_clue","value":true}],"next":"scene_4_2","result_text":"Среди помех удалось разобрать сообщение о старой станции."},
+        {"id":"camp_phone","text":"Проверить телефон","conditions":[{"type":"has_item","target":"phone"}],"effects":[{"type":"flag","target":"station_clue","value":true}],"next":"scene_4_2","result_text":"Среди помех удалось разобрать сообщение о старой станции."},
         {"id":"camp_continue","text":"Продолжить путь","conditions":[],"effects":[],"next":"scene_4_2"}
-      ]
-    },
-    {"id":"scene_4_1d","chapter":"Глава 4. Ночь","title":"Разговор с Даней","text":"Даня признался, что боится не заражённых, а того, кем им придётся стать. Ты пообещал, что решения всё ещё принадлежат вам.","conditions":[],"choices":[{"id":"back_from_danya","text":"Вернуться к привалу.","conditions":[],"effects":[{"type":"stat","target":"trust_danya","value":1},{"type":"stat","target":"humanity","value":1}],"next":"scene_4_1"}]},
-    {"id":"scene_4_1l","chapter":"Глава 4. Ночь","title":"Разговор с Лерой","text":"Лера рассказала, что её отец дежурил в полицейском участке. Она не просила менять маршрут, но впервые позволила себе сказать, что надеется найти его живым.","conditions":[],"choices":[{"id":"back_from_lera","text":"Вернуться к привалу.","conditions":[],"effects":[{"type":"stat","target":"trust_lera","value":1}],"next":"scene_4_1"}]},
-    {"id":"scene_4_1m","chapter":"Глава 4. Ночь","title":"Разговор с Милой","text":"Мила спросила, правда ли мама ждёт их впереди. Ты не стал обещать невозможного, но сказал, что больше её не оставишь.","conditions":[],"choices":[{"id":"back_from_mila","text":"Вернуться к привалу.","conditions":[],"effects":[{"type":"stat","target":"trust_mila","value":1},{"type":"stat","target":"humanity","value":1}],"next":"scene_4_1"}]},
-    {
-      "id":"scene_4_2","chapter":"Глава 4. Ночь","title":"Ночной стук","text":"Ближе к утру кто-то постучал в дверь.\n\nТри коротких удара.\n\nПотом ещё два.\n\nДаня проснулся первым.\n\n— Не открывай, — прошептал он.\n\nСнаружи послышался женский голос:\n\n— Пожалуйста… у меня ребёнок. Пустите нас.\n\nЛера медленно подняла ножку стула, как оружие.","conditions":[],
-      "choices":[
-        {"id":"open_door","text":"Открыть дверь.","risky":true,"conditions":[],"effects":[{"type":"stat","target":"humanity","value":2}],"next":"scene_5_1"},
-        {"id":"keep_closed","text":"Не открывать.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1},{"type":"stat","target":"humanity","value":-1},{"type":"stat","target":"trust_danya","value":-1}],"next":"scene_5_1"},
-        {"id":"ask_bites","text":"Спросить, укушены ли они.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1}],"next":"scene_5_1"},
-        {"id":"peephole","text":"Посмотреть в глазок.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1}],"next":"scene_5_1"}
-      ]
+      ],
+      "background": "depot",
+      "music": "shelter"
     },
     {
-      "id":"scene_5_1","chapter":"Глава 5. Второй день","title":"Утро второго дня","text":"Утро не принесло облегчения.\n\nГород стал тише. Это было хуже, чем крики.\n\nНа улице почти не было машин. В небе висел чёрный дым. Где-то далеко работали громкоговорители:\n\n«Граждане, сохраняйте спокойствие. Проследуйте к ближайшему эвакуационному пункту…»\n\nЛера развернула найденную карту.\n\n— Есть три варианта. Старая станция, полицейский участок или торговый центр. Если твоя мама отправила сообщение про станцию, нам туда. Но без припасов мы далеко не уйдём.","conditions":[],
-      "choices":[
-        {"id":"old_station","text":"Идти к старой станции.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1}],"next":"scene_6_1"},
+      "id": "scene_4_1d",
+      "chapter": "Глава 4. Ночь",
+      "title": "Разговор с Даней",
+      "text": "Даня признался, что боится не заражённых, а того, кем им придётся стать. Ты пообещал, что решения всё ещё принадлежат вам.\n\n— Знаешь, я на концертах всегда сидел с краю. Если ошибусь, дирижёр услышит, а зал нет. Сегодня всё ищу, где тут с краю.\n\nОн помолчал и пересел к двери.\n\n— Когда твоя смена начнётся, разбуди меня тоже. Посидим.",
+      "conditions": [],
+      "choices": [
+        {"id":"back_from_danya","text":"Вернуться к привалу.","conditions":[],"effects":[{"type":"stat","target":"trust_danya","value":1},{"type":"stat","target":"humanity","value":1}],"next":"scene_4_1"}
+      ],
+      "background": "depot",
+      "music": "shelter"
+    },
+    {
+      "id": "scene_4_1l",
+      "chapter": "Глава 4. Ночь",
+      "title": "Разговор с Лерой",
+      "text": "Лера рассказала, что её отец дежурил в полицейском участке. Она не просила менять маршрут, но впервые позволила себе сказать, что надеется найти его живым.\n\n— Папа каждое утро звонил спросить, доехала ли я. Хотя школа через дорогу. Я вчера на него наорала. Представляешь, из-за чего?\n\nТы достал из кармана короткий карандаш. Лера повертела его в пальцах и на обороте билета написала одно слово. «Доехала».",
+      "conditions": [],
+      "choices": [
+        {"id":"back_from_lera","text":"Вернуться к привалу.","conditions":[],"effects":[{"type":"stat","target":"trust_lera","value":1}],"next":"scene_4_1"}
+      ],
+      "background": "depot",
+      "music": "shelter"
+    },
+    {
+      "id": "scene_4_1m",
+      "chapter": "Глава 4. Ночь",
+      "title": "Разговор с Милой",
+      "text": "Мила спросила, правда ли мама ждёт их впереди. Ты не стал обещать невозможного, но сказал, что больше её не оставишь.\n\n— Тогда давай репетировать, пока она едет.\n\nВместо луны вы повесили над печкой дуршлаг. Свет пробивался через круглые дырочки, и по стенам ползли звёзды. Когда дошло до твоей реплики, ты забыл слова. Мила засмеялась и подсказала шёпотом, как настоящий суфлёр.",
+      "conditions": [],
+      "choices": [
+        {"id":"back_from_mila","text":"Вернуться к привалу.","conditions":[],"effects":[{"type":"stat","target":"trust_mila","value":1},{"type":"stat","target":"humanity","value":1}],"next":"scene_4_1"}
+      ],
+      "background": "depot",
+      "music": "shelter"
+    },
+    {
+      "id": "scene_4_2",
+      "chapter": "Глава 4. Ночь",
+      "title": "Ночной стук",
+      "text": "Ближе к утру кто-то постучал в дверь.\n\nТри коротких удара.\n\nПотом ещё два.\n\nДаня первым подскочил к двери.\n\n— Не открывай, — прошептал он.\n\nСнаружи послышался женский голос:\n\n— Пожалуйста… у меня ребёнок. Пустите нас.\n\nЛера медленно подняла ножку стула, как оружие.\n\nТы посмотрел на свои пальцы. Только что они сами отстучали ответ по подоконнику. Кто ещё мог знать ваш с Милой условный стук?\n\n— Нам девочка показала, — словно угадав твой вопрос, сказала женщина. — Носит с собой полнеба в жёлтом рюкзаке. Сказала, если брат здесь, он откроет.\n\nЗа дверью кашлянул ребёнок. Через двор уже тянулись фигуры. На деревянной щеколде торчали гвозди, кое-как забитые изнутри. Чтобы открыть, придётся шуметь.",
+      "conditions": [],
+      "choices": [
+        {"id":"open_door","text":"Открыть дверь.","risky":true,"conditions":[],"effects":[{"type":"stat","target":"humanity","value":2},{"type":"flag","target":"irina","value":true},{"type":"health","value":"wounded"}],"next":"second_shift","result_text":"Ты рванул щеколду. Женщина с мальчишкой влетели внутрь. Последний гвоздь оставил глубокую борозду на плече."},
+        {"id":"keep_closed","text":"Не открывать.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1},{"type":"stat","target":"humanity","value":-1},{"type":"stat","target":"trust_danya","value":-1}],"next":"second_shift","result_text":"Шаги затихли. У окна ты разглядел, как две фигуры нырнули под прицеп. Больше они не показались."},
+        {"id":"ask_bites","text":"Спросить, укушены ли они.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1},{"type":"flag","target":"irina","value":true},{"type":"stat","target":"fatigue","value":1}],"next":"second_shift","result_text":"«У него астма, послушай». Ты узнал свистящее дыхание малыша из соседнего подъезда. Вместе вы втащили обоих через форточку."},
+        {"id":"peephole","text":"Посмотреть в глазок.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1}],"next":"second_shift","result_text":"В глазке стояла одна сплошная тьма. Ты показал через стекло на будку сторожа. Женщина кивнула и побежала туда."}
+      ],
+      "background": "depot",
+      "music": "signal",
+      "sfx": "knock",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"mila_found","value":true}],"text":"С верхней полки свесилась коса. Мила выдохнула: «Это тётя Ира, она нам костюмы шила»."}
+      ]
+    },
+    {
+      "id": "second_shift",
+      "chapter": "Глава 4. Ночь",
+      "title": "Восемь минут",
+      "text": "Без пяти шесть в комнате отдыха заговорил выключенный с виду приёмник. Из сеточки посыпался песок, потом раздался голос девочки. Она считала до восьми. Каждый раз на восьмёрке кто-то перехватывал частоту.\n\n— Пригородная, ответьте Семнадцатому. В вагоне двадцать три человека. Есть больные. Батареи хватит до утра.\n\nДаня поднёс к динамику диктофон телефона. Снова счёт. И вдруг ты узнал голос. На каждой семёрке диктор смешно присвистывала из-за выпавшего зуба. Этой осенью вы с Милой записали проверку микрофона для школьного радио.\n\nКто-то в пропавшем вагоне крутил эту запись по кругу. Зачем? На корпусе приёмника дрожала зелёная стрелка. До следующего сеанса связи оставалось восемь минут.",
+      "conditions": [],
+      "choices": [
+        {"id":"record","text":"Скопировать позывной и время передачи.","conditions":[],"effects":[{"type":"flag","target":"record","value":true},{"type":"stat","target":"survival","value":1}],"next":"scene_5_1","result_text":"Вы записали две передачи подряд. Вторая пришла на полминуты раньше. Кто-то торопился."},
+        {"id":"wake_zina","text":"Разбудить Зину и дать ей послушать.","conditions":[],"effects":[{"type":"flag","target":"spare","value":true},{"type":"stat","target":"trust_danya","value":1},{"type":"stat","target":"humanity","value":1}],"next":"scene_5_1","result_text":"Зина узнала сменщика по тому, как он глотал окончания. Она пообещала вывести встречный вагон, если дадут ток."}
+      ],
+      "background": "depot",
+      "music": "signal",
+      "sfx": "radio",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"irina","value":true}],"text":"Ира узнала проверочную запись. Утром твоя мама забрала школьный магнитофон для детей, которых увозили от больницы."},
+        {"conditions":[{"type":"flag","target":"mila_found","value":true}],"text":"«А дальше я чихаю, — шепнула Мила. — Вот сейчас». И точно, из динамика донеслось еле слышное «апчхи»."}
+      ]
+    },
+    {
+      "id": "scene_5_1",
+      "chapter": "Глава 5. Второй день",
+      "title": "Утро второго дня",
+      "text": "Утром у ворот депо вы нашли карту трамвайных путей. От конечной возле больницы тонкая красная линия уходила под железную дорогу и обрывалась у старой станции. За ней начинались дачные посёлки.\n\nЛера приложила к карте ладонь.\n\n— Напрямик где-то час пешком. Можно через участок. У папы в дежурке есть рация, вдруг услышим этот вагон по дороге. А если через торговый центр, там хотя бы еды наберём.\n\nВдалеке ожили громкоговорители. После нескольких тактов школьного вальса мужской голос сообщил, что в полдень въезд в город закроют.",
+      "conditions": [],
+      "choices": [
+        {"id":"old_station","text":"Идти к старой станции.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1}],"next":"station_walk"},
         {"id":"police_station","text":"Идти в полицейский участок.","conditions":[],"effects":[],"next":"scene_5_police"},
         {"id":"shopping_mall","text":"Идти в торговый центр за припасами.","conditions":[],"effects":[],"next":"scene_5_mall"},
-        {"id":"return_for_mila","text":"Идти в начальную школу за Милой.","conditions":[{"type":"flag","target":"mila_found","value":false}],"effects":[],"next":"scene_3_1b"}
+        {"id":"return_for_mila","text":"Идти в начальную школу за Милой.","conditions":[{"type":"flag","target":"mila_found","value":false}],"effects":[],"next":"school_morning","hide_when_unavailable":true}
+      ],
+      "background": "town",
+      "music": "signal",
+      "sfx": "rain",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"mila_found","value":false}],"text":"В тетради Зины напротив имени Милы не было отметки об эвакуации. Пока не оцепили квартал, можно успеть вернуться в начальную школу."}
       ]
     },
     {
-      "id":"scene_5_police","chapter":"Глава 5. Второй день","title":"Полицейский участок","text":"Участок оказался пуст. На стене висела карта эвакуации, а в комнате связи работала рация. Лера нашла жетон отца и долго держала его в ладони.","conditions":[],
-      "choices":[
-        {"id":"take_radio","text":"Взять рацию и поддержать Леру.","conditions":[],"effects":[{"type":"add_item","target":"radio"},{"type":"stat","target":"trust_lera","value":2},{"type":"stat","target":"humanity","value":1}],"next":"scene_6_1"},
-        {"id":"take_weapon","text":"Забрать монтировку из оружейной комнаты.","conditions":[],"effects":[{"type":"add_item","target":"crowbar"},{"type":"stat","target":"survival","value":2}],"next":"scene_6_1"}
+      "id": "scene_5_police",
+      "chapter": "Глава 5. Второй день",
+      "title": "Полицейский участок",
+      "text": "В дежурке никого не оказалось. На стене висела карта эвакуации, а в комнате связи работала рация. Лера нашла жетон отца и долго держала его в ладони.\n\nОт рации до окна тянулся целый хвост из разноцветных проводов. На подоконнике лежала обёртка от карамели, ещё липкая. Лера развернула её.\n\n— Он всегда их сюда прячет. Мама ругается, ему сладкого нельзя.\n\nНа карте красным обвели восьмой путь. Поперёк него легла полоса скотча с надписью «Снято напряжение». Под картой стоял открытый шкаф. Даня потянулся за тяжёлой монтировкой, и в ту же секунду в глубине здания захлопнулась дверь. До запасного выхода пришлось бы идти мимо неё. Окно выходило прямо на привокзальную площадь.",
+      "conditions": [],
+      "choices": [
+        {"id":"take_radio","text":"Взять рацию и поддержать Леру.","conditions":[],"effects":[{"type":"add_item","target":"radio"},{"type":"stat","target":"trust_lera","value":2},{"type":"stat","target":"humanity","value":1},{"type":"flag","target":"badge","value":true}],"next":"station_sign","result_text":"Лера спрятала жетон во внутренний карман. Теперь оттуда на каждом шагу доносился тихий стук."},
+        {"id":"take_weapon","text":"Забрать монтировку из шкафа.","conditions":[],"effects":[{"type":"add_item","target":"crowbar"},{"type":"stat","target":"survival","value":2}],"next":"station_sign"}
+      ],
+      "background": "police",
+      "music": "signal",
+      "sfx": "radio"
+    },
+    {
+      "id": "scene_5_mall",
+      "chapter": "Глава 5. Второй день",
+      "title": "Торговый центр",
+      "text": "За разбитой витриной ещё оставались припасы. В дальнем проходе звенели тележки: кто-то двигался между рядами.\n\nИз-за стеллажа выкатился мандарин. Следом ещё один. Ты поймал третий и заметил на кожуре чёрные буквы. «Мы в холодильнике».\n\nДверь в подсобку перекосило. Через щель у пола изнутри просовывали фрукты. На глаза попался рекламный плакат с улыбающейся семьёй за праздничным столом. Тут же, за тонкой стенкой, кто-то точно так же собрался всей семьёй.\n\n— Придётся отжать дверь тележкой, — прикинул Даня. — Сюда полмагазина сбежится.\n\nС улицы донёсся протяжный гудок. До станции было совсем близко.",
+      "conditions": [],
+      "choices": [
+        {"id":"mall_food","text":"Взять воду и консервы, не задерживаясь.","conditions":[],"effects":[{"type":"add_item","target":"water"},{"type":"add_item","target":"canned_food"},{"type":"stat","target":"survival","value":1}],"next":"station_sign"},
+        {"id":"mall_everything","text":"Рискнуть и обыскать склад.","dangerous":true,"risky":true,"conditions":[],"effects":[{"type":"add_item","target":"medkit"},{"type":"add_item","target":"flashlight"},{"type":"stat","target":"survival","value":2},{"type":"stat","target":"humanity","value":-1}],"next":"station_sign","critical_result_text":"На складе ты потерял последние силы."},
+        {"id":"mall_help","text":"Помочь запертой семье выбраться из магазина.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":2},{"type":"stat","target":"fatigue","value":1},{"type":"add_item","target":"bar"},{"type":"flag","target":"family","value":true}],"next":"station_sign","result_text":"Дверь поддалась с таким визгом, что заложило уши. Последним выбрался мужчина в форме путейца."}
+      ],
+      "background": "mall",
+      "music": "signal"
+    },
+    {
+      "id": "school_morning",
+      "chapter": "Глава 5. Второй день",
+      "title": "Второй показ",
+      "text": "Ночью в актовом зале выбило все окна. Ветер гонял по полу билеты. Ты постучал по спинке кресла три раза, выждал, добавил два.\n\nОдин за другим по ту сторону сцены откликнулись дети. В костюмерной на толстых матрасах лежал почти весь четвёртый «Б». Учительница спала сидя, привалившись к зеркалу. На коленях у неё, свернувшись клубком, спала Мила.\n\nСестра открыла глаза и долго рассматривала тебя в зеркале.\n\n— Я вчера всё на восьмое место смотрела. Даже слова забыла.\n\nРебята уже собирались идти к станции. Только маленького актёра с ногой в гипсе не на чем было везти. В гардеробе стояла тележка для декораций.",
+      "conditions": [],
+      "choices": [
+        {"id":"escort","text":"Освободить тележку и проводить весь класс.","conditions":[],"effects":[{"type":"flag","target":"mila_found","value":true},{"type":"flag","target":"mila_saved","value":true},{"type":"stat","target":"humanity","value":2},{"type":"stat","target":"trust_mila","value":3},{"type":"stat","target":"fatigue","value":1}],"next":"station_sign","result_text":"Мила взялась за ручку рядом с тобой. У станции она впервые за утро назвала тебя Тёмкой."},
+        {"id":"take_sister","text":"Показать учительнице тележку и забрать сестру.","conditions":[],"effects":[{"type":"flag","target":"mila_found","value":true},{"type":"stat","target":"trust_mila","value":1},{"type":"stat","target":"survival","value":1}],"next":"station_sign","result_text":"Вы почти бежали до самой площади. На последнем перекрёстке Мила всё же остановилась, чтобы помахать одноклассникам."}
+      ],
+      "background": "stage",
+      "music": "shelter",
+      "sfx": "knock",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"left_mila","value":true}],"text":"«Я видела, как ты уходил», — тихо сказала она. Ты сел перед ней на пол и попросил прощения. Она не ответила, только пододвинулась поближе."}
       ]
     },
     {
-      "id":"scene_5_mall","chapter":"Глава 5. Второй день","title":"Торговый центр","text":"За разбитой витриной ещё оставались припасы. В дальнем проходе звенели тележки: кто-то двигался между рядами.","conditions":[],
-      "choices":[
-        {"id":"mall_food","text":"Взять воду и консервы, не задерживаясь.","conditions":[],"effects":[{"type":"add_item","target":"water"},{"type":"add_item","target":"canned_food"},{"type":"stat","target":"survival","value":1}],"next":"scene_6_1"},
-        {"id":"mall_everything","text":"Рискнуть и обыскать склад.","dangerous":true,"risky":true,"conditions":[],"effects":[{"type":"add_item","target":"medkit"},{"type":"add_item","target":"flashlight"},{"type":"stat","target":"survival","value":2},{"type":"stat","target":"humanity","value":-1}],"next":"scene_6_1","critical_result_text":"На складе ты потерял последние силы."},
-        {"id":"mall_help","text":"Помочь запертой семье выбраться из магазина.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":2},{"type":"stat","target":"fatigue","value":1},{"type":"add_item","target":"bar"}],"next":"scene_6_1"}
+      "id": "station_walk",
+      "chapter": "Глава 5. Второй день",
+      "title": "Короткая дорога",
+      "text": "К станции шли по шпалам. Расстояние между ними было такое, что взрослому шагу не хватало нескольких сантиметров. Через десять минут у всех заболели ноги. Даня первым сошёл на щебень.\n\nВпереди, на семафоре, сидел мужчина в оранжевой форме. Люди внизу раз за разом тянулись к его ботинкам. Он поджимал колени и смотрел на вас.\n\nЛера показала на пустой товарный вагон. Стоило откатить тяжёлую дверь, и скрежет разнёсся бы на всю округу. Только увести за собой эту толпу по прямой насыпи было бы некуда.\n\nМужчина отцепил от пояса свисток и вопросительно поднял его над головой.",
+      "conditions": [],
+      "choices": [
+        {"id":"whistle","text":"Показать, куда бросить свисток, и отвлечь толпу.","conditions":[],"effects":[{"type":"flag","target":"family","value":true},{"type":"stat","target":"fatigue","value":1},{"type":"stat","target":"humanity","value":1}],"next":"station_sign","result_text":"Даня свистел из тамбура, пока путеец спускался. Вы едва успели выскочить с обратной стороны."},
+        {"id":"quiet","text":"Пройти за вагонами, пока вас не заметили.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1},{"type":"stat","target":"humanity","value":-1}],"next":"station_sign","result_text":"Свисток взвизгнул, когда вы уже подходили к станции. Ты так и не узнал, кого мужчина пытался позвать."}
+      ],
+      "background": "railway",
+      "music": "signal",
+      "sfx": "steps"
+    },
+    {
+      "id": "station_sign",
+      "chapter": "Глава 5. Второй день",
+      "title": "Восьмой путь",
+      "text": "На фасаде станции часы показывали без семи три. Точь-в-точь как в кабинете физики перед звонком. Секундная стрелка пыталась перескочить через трещину на стекле и каждый раз отскакивала назад.\n\nУ касс сидела женщина в железнодорожной фуражке. На ваш вопрос о трамвае она указала на дверь с табличкой «Багаж».\n\n— Там выход к грузовой платформе. Когда мост чинили, пустили трамвай по нашим путям. Мост давно починили, а стрелку оставили. Почти никто и не помнит.\n\nИз-за двери ударили кулаком. Женщина даже не вздрогнула.\n\n— Только там с утра один из этих. А ключи от диспетчерской так и остались у него на ремне.",
+      "conditions": [],
+      "choices": [
+        {"id":"staff_path","text":"Попросить путейца провести вас служебным ходом.","conditions":[{"type":"flag","target":"family","value":true}],"effects":[{"type":"stat","target":"trust_lera","value":1}],"next":"station_booth","result_text":"Спасённый вами путеец открыл боковой люк. Изнутри потянуло тёплым воздухом.","hide_when_unavailable":true},
+        {"id":"pry","text":"Поддеть решётку диспетчерской монтировкой.","conditions":[{"type":"has_item","target":"crowbar"}],"effects":[{"type":"stat","target":"survival","value":1}],"next":"station_booth","result_text":"Решётка отошла от стены вместе с пластом штукатурки. Внутри никого."},
+        {"id":"climb","text":"Подсадить Даню к открытому окну.","conditions":[],"effects":[{"type":"stat","target":"fatigue","value":1},{"type":"stat","target":"trust_danya","value":1}],"next":"station_booth","result_text":"На секунду ступня Дани повисла в воздухе. Ты подставил плечо. Через минуту в двери щёлкнул замок."},
+        {"id":"lure","text":"Выманить заражённого к камерам хранения.","conditions":[],"effects":[{"type":"health","value":"wounded"},{"type":"stat","target":"survival","value":2}],"next":"station_booth","result_text":"Связка ключей осталась у тебя в руке. На разбитом стекле осталось кое-что от твоей куртки и кожи."}
+      ],
+      "background": "station",
+      "music": "signal",
+      "sfx": "train",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"family","value":true}],"text":"Путеец, которому вы помогли, догнал вас у касс. Увидев на двери вмятину, он показал на люк у стены."},
+        {"conditions":[{"type":"flag","target":"children_boarded","value":true}],"text":"На подоконнике сохли варежки на резинке. Кассирша рассказала, что класс от школьных ворот успел на последний автобус в лагерь."}
       ]
     },
     {
-      "id":"scene_6_1","chapter":"Глава 6. Окраина","title":"Выбор маршрута","text":"Город кончался не сразу.\n\nСначала исчезали витрины. Потом многоэтажки. Потом остановки. Потом рекламные щиты.\n\nА за ними начиналась окраина: склады, гаражи, пустыри, старая трасса и лесополоса, ведущая к дачам.\n\nЛера разложила карту на капоте брошенной машины.\n\n— Есть четыре пути.","conditions":[],
-      "choices":[
-        {"id":"route_highway","text":"Трасса.","conditions":[],"effects":[{"type":"flag","target":"final_route_highway","value":true},{"type":"stat","target":"survival","value":1}],"next":"scene_7_1"},
-        {"id":"route_forest","text":"Лес.","conditions":[],"effects":[{"type":"flag","target":"final_route_forest","value":true},{"type":"stat","target":"fatigue","value":1},{"type":"stat","target":"survival","value":1}],"next":"scene_7_1"},
-        {"id":"route_industrial","text":"Промзона.","dangerous":true,"conditions":[],"effects":[{"type":"flag","target":"final_route_industrial","value":true},{"type":"stat","target":"survival","value":2}],"next":"scene_7_1"},
-        {"id":"route_railway","text":"Железнодорожная ветка.","conditions":[],"effects":[{"type":"flag","target":"final_route_railway","value":true},{"type":"stat","target":"survival","value":1}],"next":"scene_7_1"}
+      "id": "station_booth",
+      "chapter": "Глава 5. Второй день",
+      "title": "В эфире",
+      "text": "На диспетчерском столе под стеклом лежал график. Последняя запись была сделана губной помадой. «17 стоит у холодильника. Восемь минут хода до платформы. Нужна свободная линия».\n\n— У какого ещё холодильника? — не понял Даня.\n\nЛера показала на схему. Хладокомбинат. Между ним и станцией нарисованы две молнии. Под одной горела лампочка «Вокзал», под другой тёмное стекло с надписью «Тяга». Латунный переключатель мог стоять только в одном положении.\n\nУ тебя за спиной кассирша качнула головой.\n\n— Пустишь ток на линию, у нас погаснут фонари. А у меня в зале ожидания сорок человек. Половина на носилках.\n\nВ динамике знакомый голос начал считать до восьми.",
+      "conditions": [],
+      "choices": [
+        {"id":"timed","text":"Свериться с записью и включить ток точно к сеансу.","conditions":[{"type":"flag","target":"record","value":true}],"effects":[{"type":"flag","target":"precise","value":true},{"type":"stat","target":"survival","value":1}],"next":"station_dark","result_text":"Вагон тронулся в ту же секунду. До его прибытия ровно восемь минут.","hide_when_unavailable":true},
+        {"id":"announce","text":"Предупредить людей по громкой связи, затем дать ток.","conditions":[],"effects":[{"type":"flag","target":"warned","value":true},{"type":"stat","target":"humanity","value":1}],"next":"station_dark","result_text":"Под потолком загремел твой собственный голос. Снаружи на него обернулись десятки лиц. Зато в зале успели сдвинуть скамейки к стене."},
+        {"id":"switch","text":"Выключить свет без объявления.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":-1},{"type":"stat","target":"survival","value":1}],"next":"station_dark","result_text":"В железной коробке вспыхнула синяя искра. С площади никто не двинулся, но в зале началась давка."}
+      ],
+      "background": "dispatch",
+      "music": "signal",
+      "sfx": "radio",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"mother_clue","value":true}],"text":"На обороте графика ты узнал мамину петлю на букве «в». «На восьмой. Врач едет дальше с тяжёлыми»."}
       ]
     },
     {
-      "id":"scene_7_1","chapter":"Глава 7. Развилка","title":"Финальный выбор","text":"На рассвете вы вышли к развилке.\n\nОдна дорога вела к старым дачам. Там была тишина, лес и дом, где вы когда-то проводили лето.\n\nДругая — к военному лагерю. Там были прожекторы, заборы и громкоговорители.\n\nГде-то между ними могла быть мама.\n\nТы понял, что больше никто не скажет тебе, как правильно.\n\nТеперь выбирать должен ты.","conditions":[],
-      "choices":[
-        {"id":"final_dacha","text":"Идти к даче.","conditions":[],"effects":[],"next":"scene_ending_check_dacha"},
+      "id": "station_dark",
+      "chapter": "Глава 5. Второй день",
+      "title": "Пока нет света",
+      "text": "Первые две минуты вы простояли у окна. Потом снизу донёсся хруст и кто-то позвал на помощь. В темноте упали носилки. Мужчина в синей пижаме лежал на боку, а его жена сама пыталась поднять спинку тяжёлой рамы.\n\nМежду ними и вами медленно крутился турникет. В щель раз за разом пытались втиснуться двое сразу. С противоположного конца зала уже тянуло холодом. Входные двери не выдержали.\n\n— Заманим их в тупик у буфета, — сказал Даня. — Дай что-нибудь, что шумит.\n\nНа хромированной перекладине возле твоей руки дрожала монетка. Вторую Даня уже достал из кармана.",
+      "conditions": [],
+      "choices": [
+        {"id":"duet","text":"Довериться Дане и отбить ритм на двух турникетах.","conditions":[{"type":"stat_min","target":"trust_danya","value":3,"reason":"нужно доверие Дани не ниже 3"}],"effects":[{"type":"flag","target":"stretchers","value":true},{"type":"stat","target":"trust_danya","value":1}],"next":"arrival","result_text":"Вы играли, как на репетиции. На последнем такте Даня перемахнул через ограждение, а ты захлопнул дверь буфета."},
+        {"id":"lift","text":"Перелезть через ограждение и поднять носилки.","conditions":[],"effects":[{"type":"flag","target":"stretchers","value":true},{"type":"stat","target":"humanity","value":1},{"type":"health","value":"wounded"}],"next":"arrival","result_text":"Вы с Лерой вынесли мужчину на платформу. В давке тебе сильно прижало руку."},
+        {"id":"hold","text":"Закрыть проход за своей группой.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":-2},{"type":"stat","target":"trust_danya","value":-1},{"type":"stat","target":"survival","value":1}],"next":"arrival","result_text":"Даня придержал створку до последнего. За матовым стеклом остались две прижатые друг к другу ладони."}
+      ],
+      "background": "station",
+      "music": "escape",
+      "sfx": "impact",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"warned","value":true}],"text":"Люди, которых ты успел предупредить, подняли над головами экраны телефонов. В холодном свете стал виден проход к платформе."}
+      ]
+    },
+    {
+      "id": "arrival",
+      "chapter": "Глава 5. Второй день",
+      "title": "Двадцать третий пассажир",
+      "text": "Трамвай вошёл под крышу так тихо, что сперва вы заметили только отражение в стекле кассы. Серый, с одной работающей фарой. Вместо номера в окне висела белая медицинская шапочка.\n\nТы стоял у дверей и считал выходящих. Двенадцать. Восемнадцать. Двадцать два. За последним пассажиром водитель опустил перекладину.\n\n— А врач? — Голос у тебя сорвался. — Вы говорили, двадцать три!\n\n— Доктор сошла у санитарного поезда. Велела передать сыну, чтобы к вечеру зажёг свет на веранде. С насыпи хорошо видно. Я хотел спросить, на какой веранде, а она засмеялась. Сын, говорит, знает.\n\nТы знал. Красный абажур на даче. Вы с мамой красили его вдвоём лаком для ногтей.",
+      "conditions": [],
+      "choices": [
+        {"id":"verify_list","text":"Сверить пассажиров с фамилиями из депо.","conditions":[{"type":"flag","target":"list","value":true}],"effects":[{"type":"flag","target":"matched","value":true},{"type":"stat","target":"humanity","value":1},{"type":"stat","target":"fatigue","value":-1}],"next":"last_call","result_text":"В списке нашлись сразу три семьи, разлучённые вчера. Кассирша заплакала, увидев фамилию собственного сына.","hide_when_unavailable":true},
+        {"id":"driver","text":"Попросить водителя показать путь к насыпи.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1},{"type":"stat","target":"fatigue","value":-1}],"next":"last_call","result_text":"Он провёл черту на карте и рядом нарисовал крошечный абажур. За сутки ты впервые улыбнулся."},
+        {"id":"rest","text":"Посидеть на ступеньках и перевести дух.","conditions":[],"effects":[{"type":"stat","target":"fatigue","value":-2},{"type":"stat","target":"hunger","value":-1}],"next":"last_call","result_text":"На тёплых ступеньках перестали дрожать колени. Водитель поделился сухарями."}
+      ],
+      "background": "station",
+      "music": "shelter",
+      "sfx": "bell",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"pasha","value":true}],"text":"На задней площадке Пашка обнимал женщину в синей форме. Мать всё пыталась рассмотреть его лицо, а он никак не мог её отпустить."},
+        {"conditions":[{"type":"flag","target":"mila_found","value":false}],"text":"Девочка в жёлтом рюкзаке не вышла из вагона. Водитель вспомнил её у школы с учительницей. Обеих внесли в список следующего рейса."}
+      ]
+    },
+    {
+      "id": "last_call",
+      "chapter": "Глава 5. Второй день",
+      "title": "Последний вызов",
+      "text": "К полудню к окнам диспетчерской прижали листки с именами. Люди стояли на цыпочках, чтобы их было видно изнутри. Кассирша подала тебе микрофон.\n\n— Рация у военных ещё работает. Батарея садится. Успеешь передать что-нибудь одно.\n\nИз колонок сквозь помехи полилась знакомая мелодия. Заиграли первые такты вальса, затем женский голос попросил назвать число сидячих и лежачих. За её спиной кто-то громко, совсем по-домашнему, велел не ставить чайник на голую спираль.\n\nТы закрыл глаза. Если сейчас крикнуть «Мам!», она наверняка услышит. А если вместо этого прочитать фамилии, их услышат десятки мам.\n\nЛера положила перед тобой часы с секундной стрелкой.",
+      "conditions": [],
+      "choices": [
+        {"id":"broadcast","text":"Передать имена и количество пострадавших.","conditions":[],"effects":[{"type":"flag","target":"broadcast","value":true},{"type":"stat","target":"humanity","value":2},{"type":"stat","target":"hunger","value":1}],"next":"scene_6_1","result_text":"На последней фамилии батарея села. Несколько секунд за окном никто не шевелился. Потом тебе начали кланяться."},
+        {"id":"family_call","text":"Спросить про семью Соколовых.","conditions":[],"effects":[{"type":"flag","target":"train_clue","value":true},{"type":"stat","target":"survival","value":1},{"type":"stat","target":"hunger","value":1}],"next":"scene_6_1","result_text":"Ответ пришёл сразу. «Соколова на санитарном. Ищите красный крест на последнем вагоне». Ты успел сказать спасибо."},
+        {"id":"two_channels","text":"Отдать Лере рацию и вести две передачи сразу.","conditions":[{"type":"has_item","target":"radio"}],"effects":[{"type":"flag","target":"broadcast","value":true},{"type":"flag","target":"father","value":true},{"type":"stat","target":"trust_lera","value":1},{"type":"stat","target":"hunger","value":1}],"next":"scene_6_1","result_text":"Ты дочитал список. Лера сняла наушник и кивнула. «Папа ответил. Он на санитарном, Тём. С твоей мамой»."}
+      ],
+      "background": "dispatch",
+      "music": "signal",
+      "sfx": "phone",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"spare","value":true}],"text":"Тётя Зина уже вела к вам второй трамвай. Из депо пообещали забрать тех, кому не хватит места в санитарном поезде."},
+        {"conditions":[{"type":"flag","target":"mila_found","value":true}],"text":"Мила обвела в списке строчку «Соколовы» и придвинула к тебе микрофон. «Я могу читать через одного, если ты устанешь»."},
+        {"conditions":[{"type":"flag","target":"stretchers","value":true}],"text":"Жена спасённого пассажира обняла тебя за плечи. На ладони остался завёрнутый в платок кусок сахара."},
+        {"conditions":[{"type":"flag","target":"badge","value":true}],"text":"Лера перевернула отцовский жетон. На обратной стороне кусочек пластыря с частотой санитарного поезда. «Если папа там, я его найду»."}
+      ]
+    },
+    {
+      "id": "scene_6_1",
+      "chapter": "Глава 6. Окраина",
+      "title": "Выбор маршрута",
+      "text": "Город кончался не сразу.\n\nСначала исчезали витрины. Потом многоэтажки. Потом остановки. Потом рекламные щиты.\n\nА за ними начиналась окраина: склады, гаражи, пустыри, старая трасса и лесополоса, ведущая к дачам.\n\nЛера разложила карту на капоте брошенной машины.\n\n— Есть четыре пути.\n\nСанитарный поезд, по словам кассирши, пройдёт здесь ближе к вечеру. Срезать до дач можно было по лесу, если весенняя вода не унесла мостик. Вдоль железной дороги идти дольше, зато поезд точно не пропустишь.\n\nНа трассе стояла колонна автобусов. Через промзону вёл освещённый коридор между складами. Издалека пути казались почти одинаковыми, пока на одном из складов не вспыхнул прожектор и не начал медленно прочёсывать пустырь.",
+      "conditions": [],
+      "choices": [
+        {"id":"route_highway","text":"Трасса.","conditions":[],"effects":[{"type":"flag","target":"final_route_highway","value":true},{"type":"stat","target":"survival","value":1}],"next":"highway"},
+        {"id":"route_forest","text":"Лес.","conditions":[],"effects":[{"type":"flag","target":"final_route_forest","value":true},{"type":"stat","target":"fatigue","value":1},{"type":"stat","target":"survival","value":1}],"next":"forest"},
+        {"id":"route_industrial","text":"Промзона.","conditions":[],"effects":[{"type":"flag","target":"final_route_industrial","value":true},{"type":"stat","target":"survival","value":2}],"next":"industrial"},
+        {"id":"route_railway","text":"Железнодорожная ветка.","conditions":[],"effects":[{"type":"flag","target":"final_route_railway","value":true},{"type":"stat","target":"survival","value":1}],"next":"railway"}
+      ],
+      "background": "highway",
+      "music": "signal"
+    },
+    {
+      "id": "highway",
+      "chapter": "Глава 6. Окраина",
+      "title": "Чужой билет",
+      "text": "Автобусы стояли нос к хвосту. По стёклам сбегала ржавая вода с багажников. На крыше первого автобуса водитель пересчитывал пассажиров, сверяясь с пачкой жёлтых билетов.\n\n— Садитесь в последний. Довезём до развилки. Только сначала освободите полосу.\n\nВдоль обочины лежало поваленное ограждение. С одной стороны его придавил легковой автомобиль, с другой обмотала бухта провода. В кювете бродили заражённые. При каждом толчке проволока высоко пела, и головы внизу поднимались.\n\nУ края асфальта оставалась щель. Можно было попробовать протиснуться боком между двумя покорёженными секциями. Куртку точно порвёшь. Как бы не только её.",
+      "conditions": [],
+      "choices": [
+        {"id":"cut_wire","text":"Срезать оплётку ножом и распустить провод.","conditions":[{"type":"has_item","target":"knife"}],"effects":[{"type":"stat","target":"fatigue","value":-2},{"type":"flag","target":"ride","value":true}],"next":"crossing","result_text":"Водитель высадил вас у самой развилки. За полчаса в тёплом салоне ты почти отогрелся."},
+        {"id":"push_car","text":"Позвать пассажиров и раскачать машину.","conditions":[],"effects":[{"type":"stat","target":"humanity","value":1},{"type":"stat","target":"fatigue","value":1},{"type":"flag","target":"ride","value":true}],"next":"crossing","result_text":"С третьей попытки машина покатилась. В салоне тебе уступили место у окна."},
+        {"id":"force_highway","text":"Прорваться напрямик, рискуя получить тяжёлую травму.","conditions":[],"effects":[{"type":"health","value":"critical"},{"type":"stat","target":"fatigue","value":2},{"type":"stat","target":"survival","value":2}],"next":"crossing","result_text":"Ты оказался на другой стороне. Попытался сделать вдох, но бок пронзила боль. Теперь каждый шаг даётся с трудом."}
+      ],
+      "background": "highway",
+      "music": "escape",
+      "sfx": "rain"
+    },
+    {
+      "id": "forest",
+      "chapter": "Глава 6. Окраина",
+      "title": "Красная тряпка",
+      "text": "На лесной тропе кто-то развесил полоски красной ткани. Когда вы были маленькими, отец Леры учил вас так отмечать дорогу до дома. Узел к стволу означал, что можно идти. Узел наружу означал опасность.\n\nУ мостика через ручей оба конца развязались. Поток бил в опоры. Доски выгибались, и там, где их прижало друг к другу, из воды торчала рука в строительной перчатке.\n\nТы замер. Потом до тебя дошло, что перчатка пустая. В неё засунули записку. Дотянуться бы с берега. Выше по течению виднелось поваленное дерево, по которому, пожалуй, можно было перебраться.",
+      "conditions": [],
+      "choices": [
+        {"id":"read_knot","text":"Дать Лере решить, где переходить.","conditions":[{"type":"stat_min","target":"trust_lera","value":3,"reason":"нужно доверие Леры не ниже 3"}],"effects":[{"type":"stat","target":"trust_lera","value":1},{"type":"stat","target":"fatigue","value":-1}],"next":"crossing","result_text":"Лера узнала отцовский почерк на клочке ткани. В десяти шагах за ивами нашёлся брод с натянутой верёвкой."},
+        {"id":"log","text":"Ползти по стволу дерева по одному.","conditions":[],"effects":[{"type":"stat","target":"fatigue","value":1},{"type":"stat","target":"humanity","value":1}],"next":"crossing","result_text":"На том берегу ты долго не мог разжать пальцы. Зато теперь можно было перевязать метку узлом наружу."},
+        {"id":"force_forest","text":"Прорваться напрямик, рискуя получить тяжёлую травму.","conditions":[],"effects":[{"type":"health","value":"critical"},{"type":"stat","target":"fatigue","value":2},{"type":"stat","target":"survival","value":2}],"next":"crossing","result_text":"Ты оказался на другой стороне. Попытался сделать вдох, но бок пронзила боль. Теперь каждый шаг даётся с трудом."}
+      ],
+      "background": "forest",
+      "music": "escape",
+      "sfx": "rain"
+    },
+    {
+      "id": "industrial",
+      "chapter": "Глава 6. Окраина",
+      "title": "На свету",
+      "text": "Прожектор двигался рывками. Сначала по пустым окнам цеха, потом по площадке, потом по забору. Каждый раз луч задерживался на проходной ровно на пять секунд.\n\nВ эти пять секунд становилось видно, кто стоит по ту сторону ворот. Десятки людей в промокших рабочих куртках. Слипшиеся волосы, беспокойные руки. Они молча водили головами вслед за светом.\n\nНад вами по стене шла пожарная лестница. Её нижнюю секцию подцепили на крюк. На уровне второго этажа начиналась галерея, по которой можно было выйти прямо к насыпи. Ещё один выход вёл через тёмный коллектор под цехом. Оттуда пахло мазутом.",
+      "conditions": [],
+      "choices": [
+        {"id":"ladder","text":"Снять лестницу монтировкой.","conditions":[{"type":"has_item","target":"crowbar"}],"effects":[{"type":"stat","target":"survival","value":1}],"next":"crossing","result_text":"Крюк сошёл с петли. Наверху ветер пах мокрой травой. Впервые за день ты увидел синие крыши дач."},
+        {"id":"duct","text":"Пробираться через коллектор.","conditions":[],"effects":[{"type":"stat","target":"fatigue","value":1}],"next":"crossing","result_text":"Пригнувшись, вы одолели триста метров. На свет выбрались чёрные по самую макушку."},
+        {"id":"force_industrial","text":"Прорваться напрямик, рискуя получить тяжёлую травму.","conditions":[],"effects":[{"type":"health","value":"critical"},{"type":"stat","target":"fatigue","value":2},{"type":"stat","target":"survival","value":2}],"next":"crossing","result_text":"Ты оказался на другой стороне. Попытался сделать вдох, но бок пронзила боль. Теперь каждый шаг даётся с трудом."}
+      ],
+      "background": "industrial",
+      "music": "escape",
+      "sfx": "impact"
+    },
+    {
+      "id": "railway",
+      "chapter": "Глава 6. Окраина",
+      "title": "Встречный",
+      "text": "На насыпи загорелись два зелёных огня. Вы прижались к стене будки, ожидая увидеть санитарный поезд. Мимо промчался пустой локомотив. На подножке стоял мальчишка в форменной фуражке и отчаянно махал обеими руками.\n\nУже за поворотом он потянул за гудок. На звук из бурьяна поднялись люди. Один совсем рядом. Тот, кто лежал у рельса, потянулся к лямке твоего рюкзака.\n\nВпереди был мост. По узкой кромке у пути можно было обойти стоящих, если точно знать, когда пойдёт следующий состав. Слева вниз уходила лестница. Половины ступенек не хватало.",
+      "conditions": [],
+      "choices": [
+        {"id":"schedule","text":"Свериться с записанным временем и пройти по мосту.","conditions":[{"type":"flag","target":"precise","value":true}],"effects":[{"type":"stat","target":"survival","value":1}],"next":"crossing","result_text":"Вы сошли с моста за три минуты до смены сигнала. Внизу уже зажглись окна дачного посёлка.","hide_when_unavailable":true},
+        {"id":"stairs","text":"Высвободить лямку и спускаться по лестнице.","conditions":[],"effects":[{"type":"stat","target":"fatigue","value":1}],"next":"crossing","result_text":"Даня придержал тебя за пояс. Последние два метра пришлось прыгать в сугроб прошлогодних листьев."},
+        {"id":"force_railway","text":"Прорваться напрямик, рискуя получить тяжёлую травму.","conditions":[],"effects":[{"type":"health","value":"critical"},{"type":"stat","target":"fatigue","value":2},{"type":"stat","target":"survival","value":2}],"next":"crossing","result_text":"Ты оказался на другой стороне. Попытался сделать вдох, но бок пронзила боль. Теперь каждый шаг даётся с трудом."}
+      ],
+      "background": "railway",
+      "music": "escape",
+      "sfx": "train"
+    },
+    {
+      "id": "crossing",
+      "chapter": "Глава 6. Окраина",
+      "title": "У переезда",
+      "text": "На переезде шлагбаум то опускался, то поднимался. При каждом движении из жестяной коробки вырывались первые ноты школьного звонка. До чего же странно было услышать их здесь, посреди мокрого поля.\n\nЗа шлагбаумом одиноко стояла школьная парта. На ней лежала раскрытая тетрадь в клетку. «Ушли в лагерь». «У Олега в сарае, ключ у тёти Веры». «Пап, я с бабушкой». Чернила растекались под дождём.\n\nПоследняя строчка была свежей. «Санитарный поезд уходит на север в 17:20. Остановки нет».\n\nНа часах пять. Двадцать минут на то, чтобы добраться до развилки и решить, откуда подавать сигнал. Даня предложил подставить плечо.",
+      "conditions": [],
+      "choices": [
+        {"id":"accept","text":"Принять помощь и немного передохнуть.","conditions":[],"effects":[{"type":"stat","target":"fatigue","value":-2},{"type":"stat","target":"trust_danya","value":1}],"next":"scene_7_1","result_text":"Ты позволил Дане нести твой рюкзак. Какое-то время вы просто шли в ногу."},
+        {"id":"run","text":"Бежать к развилке из последних сил.","conditions":[],"effects":[{"type":"stat","target":"fatigue","value":1},{"type":"stat","target":"survival","value":1}],"next":"scene_7_1","result_text":"Ноги скользили по мокрой траве, но вы выиграли несколько минут.","risky":true,"critical_result_text":"На полпути потемнело в глазах. Ты услышал, как Даня кричит твоё имя, а потом колени подогнулись."}
+      ],
+      "background": "railway",
+      "music": "shelter",
+      "sfx": "bell",
+      "paragraphs": [
+        {"conditions":[{"type":"health","value":"critical"}],"text":"Боль в боку усилилась. Бежать сейчас опасно для жизни. Если в рюкзаке осталась аптечка, пора ею воспользоваться."},
+        {"conditions":[{"type":"flag","target":"mila_found","value":false}],"text":"Внизу детским почерком выведено: «Тёма, я с классом. Нас везут в лагерь». У буквы «я» вместо хвостика нарисована луна."},
+        {"conditions":[{"type":"stat_min","target":"hunger","value":2}],"text":"После голодного дня ноги стали ватными. От одного запаха хлеба из сторожки свело живот."},
+        {"conditions":[{"type":"flag","target":"ride","value":true}],"text":"Пока ты читал, водитель автобуса успел дописать ещё строчку. «Второй рейс в семь. Буду ждать здесь»."}
+      ]
+    },
+    {
+      "id": "scene_7_1",
+      "chapter": "Глава 7. Развилка",
+      "title": "Финальный выбор",
+      "text": "В начале шестого вы вышли к развилке.\n\nОдна дорога вела к старым дачам. Там была тишина, лес и дом, где вы когда-то проводили лето.\n\nДругая — к военному лагерю. Там были прожекторы, заборы и громкоговорители.\n\nПоезд с мамой пройдёт между ними. На даче осталось зажечь лампу. В лагере можно попросить связаться с машинистом.\n\nТы понял, что больше никто не скажет тебе, как правильно.\n\nТеперь выбирать должен ты.",
+      "conditions": [],
+      "choices": [
+        {"id":"final_dacha","text":"Идти к даче.","conditions":[],"effects":[],"next":"veranda"},
         {"id":"final_military","text":"Идти к военному лагерю.","conditions":[],"effects":[],"next":"scene_ending_check_military"},
-        {"id":"final_alone","text":"Уйти в лес и не доверять никому.","conditions":[],"effects":[{"type":"flag","target":"hero_alone","value":true}],"next":"ending_survivor"}
+        {"id":"final_alone","text":"Уйти в лес и не доверять никому.","conditions":[],"effects":[],"next":"alone"}
+      ],
+      "background": "forest",
+      "music": "dawn",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"father","value":true}],"text":"Лера показала на полевой телефон за воротами. «Папа на том конце провода. Если пропустят, дозвонимся»."}
       ]
     },
-    {"id":"scene_ending_check_dacha","chapter":"Финал","title":"Дорога к дачам","type":"ending_check","route":"dacha","text":"","conditions":[],"choices":[]},
     {
-      "id":"scene_ending_check_military","chapter":"Финал","title":"У ворот лагеря","text":"Военные приказали сложить оружие, отдать документы и пройти по одному через санитарный коридор. Прожектор ослеплял, а за сеткой никто не отвечал на вопросы.","conditions":[],
-      "choices":[
-        {"id":"obey_military","text":"Подчиниться правилам лагеря.","conditions":[],"effects":[{"type":"flag","target":"military_obeyed","value":true}],"next":"ending_check_military_result"},
-        {"id":"reject_military","text":"Не доверять военным и уйти.","conditions":[],"effects":[{"type":"flag","target":"military_obeyed","value":false},{"type":"stat","target":"survival","value":1}],"next":"ending_check_military_result"}
+      "id": "veranda",
+      "chapter": "Глава 7. Развилка",
+      "title": "Красный абажур",
+      "text": "Дверь веранды разбухла от дождя. Даня навалился плечом на раму. Изнутри с тихим звоном упала на пол жестянка, в которой вы хранили летнюю мелочь.\n\nТы привычно дёрнул за шнурок. Ничего. Конечно. Здесь же всегда отключали электричество на зиму.\n\nНа столе стояла керосинка с палец топлива на дне. За ней на полке пряталась коробка длинных спичек для печи. С насыпи уже шёл низкий протяжный гул.\n\n— Если поставим лампу на окно, из леса тоже увидят, — предупредила Лера. — А ступени ты помнишь? Мы вдвоём на них стояли, и то одна провалилась.\n\nВремени хватало на одну попытку.",
+      "conditions": [],
+      "choices": [
+        {"id":"shed","text":"Открыть сарай ключом и взять сигнальный фонарь.","conditions":[{"type":"has_item","target":"dacha_key"}],"effects":[{"type":"flag","target":"lamp","value":true},{"type":"stat","target":"survival","value":1}],"next":"scene_ending_check_dacha","result_text":"Красный круг лёг точно на насыпь. Ты трижды прикрыл стекло ладонью, выждал и добавил ещё два коротких всполоха."},
+        {"id":"light","text":"Зажечь лампу и выставить на окно.","conditions":[],"effects":[{"type":"flag","target":"lamp","value":true},{"type":"stat","target":"humanity","value":1}],"next":"scene_ending_check_dacha","result_text":"Абажур вспыхнул изнутри. Впервые за весь день стало видно, какого цвета у Леры глаза."},
+        {"id":"shutter","text":"Закрыть ставни, переждать в темноте.","conditions":[],"effects":[{"type":"stat","target":"survival","value":1},{"type":"stat","target":"humanity","value":-1}],"next":"scene_ending_check_dacha","result_text":"За щелью пробежали прямоугольники света. Ты считал их, пока не показался последний вагон."}
+      ],
+      "background": "dacha",
+      "music": "dawn",
+      "sfx": "rain",
+      "paragraphs": [
+        {"conditions":[{"type":"has_item","target":"family_photo"}],"text":"Под стеклом на столе не хватало фотографии. Ты вынул её из рюкзака и вернул на место."},
+        {"conditions":[{"type":"flag","target":"train_clue","value":true}],"text":"Вспомнив про красный крест на последнем вагоне, ты попросил Даню смотреть в бинокль. «Как увижу, махну», — пообещал он."}
       ]
     },
-    {"id":"ending_check_military_result","chapter":"Финал","title":"Решение","type":"ending_check","route":"military","text":"","conditions":[],"choices":[]},
-    {"id":"ending_human","chapter":"Концовка","title":"Мы ещё люди","type":"ending","text":"Дача встретила вас тишиной и запахом мокрой сосны. Мила уснула, держась за твою руку, Даня растопил печь, а Лера впервые за два дня улыбнулась.\n\nВы не спасли прежний мир. Но сохранили друг друга — и, значит, всё ещё оставались людьми.","conditions":[],"choices":[]},
-    {"id":"ending_survivor","chapter":"Концовка","title":"Только выжить","type":"ending","text":"Ты ушёл туда, где не было чужих просьб, правил и обещаний. Каждый шаг делал тебя сильнее и оставлял позади ещё одну часть прежнего Артёма.\n\nТы выжил. В новом мире этот ответ почему-то не звучал как победа.","conditions":[],"choices":[]},
-    {"id":"ending_military","chapter":"Концовка","title":"Военный порядок","type":"ending","text":"Ворота закрылись за вашей спиной. Вас накормили, осмотрели и выдали номера вместо имён. Здесь был свет, вода и вооружённая охрана.\n\nЗа безопасность пришлось платить правом задавать вопросы.","conditions":[],"choices":[]},
-    {"id":"ending_message","chapter":"Концовка","title":"Последнее сообщение","type":"ending","text":"Документы матери изменили всё. На последней странице была записана частота и короткая фраза лично для тебя. Рация ожила, и сквозь помехи прозвучал знакомый голос.\n\nМама была жива. История ещё не закончилась.","conditions":[],"choices":[]},
-    {"id":"ending_silence","chapter":"Концовка","title":"Тишина","type":"ending","text":"Сил больше не осталось. Город шумел где-то далеко, но до тебя этот шум уже не доходил.\n\nВ новом мире иногда проигрывают не потому, что выбрали неправильно, а потому что слишком долго не останавливались.","conditions":[],"choices":[]},
-    {"id":"ending_road","chapter":"Концовка","title":"Дорога продолжается","type":"ending","text":"Ни дача, ни лагерь не стали окончательным ответом. Вы нашли укрытие до следующего утра и договорились решить всё после сна.\n\nИногда надежда — это не спасение. Иногда это просто ещё один день, который удалось прожить вместе.","conditions":[],"choices":[]}
+    {
+      "id": "alone",
+      "chapter": "Глава 7. Развилка",
+      "title": "По другую сторону",
+      "text": "Ты сказал, что проверишь тропу, и пошёл в лес. Первые несколько шагов ждал, что окликнут. Потом очень боялся, что окликнут. Дальше стало слышно только воду в канавах.\n\nВ детстве вы однажды потерялись здесь с мамой. Она заставила тебя сесть на пенёк и перечислить по памяти всё, что было в твоих карманах. Пока ты считал, перестал плакать. Тогда стало слышно, как на даче дед колет дрова.\n\nТы сел на тот же пенёк. На этот раз за деревьями раздался свист поезда. Домой было ещё можно повернуть.",
+      "conditions": [],
+      "choices": [
+        {"id":"stay_alone","text":"Уйти вдоль насыпи одному.","conditions":[],"effects":[{"type":"flag","target":"hero_alone","value":true}],"next":"ending_survivor","result_text":"Ты дождался, пока стихнут голоса на развилке, и поднялся."},
+        {"id":"turn_back","text":"Догнать друзей у дачи.","conditions":[],"effects":[{"type":"stat","target":"trust_danya","value":1}],"next":"veranda","result_text":"Даня молча протянул тебе руку. Про тропу он не спросил."}
+      ],
+      "background": "forest",
+      "music": "shelter",
+      "sfx": "steps"
+    },
+    {
+      "id": "scene_ending_check_dacha",
+      "chapter": "Финал",
+      "title": "Дорога к дачам",
+      "type": "ending_check",
+      "route": "dacha",
+      "text": "",
+      "conditions": [],
+      "choices": [],
+      "background": "dacha",
+      "music": "dawn"
+    },
+    {
+      "id": "scene_ending_check_military",
+      "chapter": "Финал",
+      "title": "У ворот лагеря",
+      "text": "Военные приказали сложить оружие, предъявить документы и пройти по одному через санитарный коридор. Прожектор ослеплял, а за сеткой никто не отвечал на вопросы.\n\nПеред тобой в очереди стояла старушка с рассадой в пластиковых стаканчиках. Дежурный терпеливо записывал названия сортов в графу «Личные вещи». Ты вдруг понял, что сейчас не выдержишь и рассмеёшься.\n\nНа столе за его спиной зазвонил полевой телефон. Дежурный снял трубку, выслушал и прикрыл микрофон ладонью.\n\n— Тут Соколовы есть? На линии санитарный. До отбоя минуты две. Кто проходит регистрацию, может поговорить. Кто нет, отойдите, пожалуйста, за ленту.\n\nСлева за полем виднелась крыша дачи. Пока ещё можно было добежать.",
+      "conditions": [],
+      "choices": [
+        {"id":"obey_military","text":"Подчиниться правилам лагеря.","conditions":[],"effects":[{"type":"flag","target":"military_obeyed","value":true}],"next":"ending_check_military_result"},
+        {"id":"reject_military","text":"Не доверять военным и уйти.","conditions":[],"effects":[{"type":"flag","target":"military_obeyed","value":false},{"type":"stat","target":"survival","value":1}],"next":"veranda","result_text":"Дежурный приподнял ленту. Вы побежали через поле к знакомой калитке."}
+      ],
+      "background": "camp",
+      "music": "dawn",
+      "sfx": "steps"
+    },
+    {
+      "id": "ending_check_military_result",
+      "chapter": "Финал",
+      "title": "Решение",
+      "type": "ending_check",
+      "route": "military",
+      "text": "",
+      "conditions": [],
+      "choices": [],
+      "background": "camp",
+      "music": "dawn"
+    },
+    {
+      "id": "ending_human",
+      "chapter": "Концовка",
+      "title": "Мы ещё люди",
+      "type": "ending",
+      "text": "На последнем вагоне мигнул красный фонарь. Три коротких, пауза, ещё два. Мила так сильно сжала твою руку, что ты вскрикнул.\n\n— Это она, Тёма. Представляешь, сколько народу в поезде, а мы узнали её сразу!\n\nПозже Даня растопил печь. Лера нарезала хлеб на удивительно ровные ломтики. Спать никто не хотел. Мила поставила два стула перед занавесками, выписала тебе билет на обрывке газеты и потребовала занять восьмое место.\n\nТы смотрел весь спектакль, от первой строчки до поклона. На девятое место рядом с тобой падал свет от печи. Вы решили оставить его свободным до маминого возвращения.",
+      "conditions": [],
+      "choices": [],
+      "background": "dacha",
+      "music": "dawn",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"note_mila","value":true}],"text":"Мила вытащила из кармана полоску трамвайной бумаги. «Нашла у Зины. Ты ведь правда услышал?» Ты трижды стукнул по столу. Последние два удара вы сделали вместе."},
+        {"conditions":[{"type":"flag","target":"broadcast","value":true},{"type":"flag","target":"matched","value":true}],"text":"Вечером пришла весть со станции. По именам, которые ты прочитал в эфире, успели собрать ещё один автобус. Среди найденных был сын кассирши."},
+        {"conditions":[{"type":"flag","target":"lamp","value":true}],"text":"Даня оставил свет на веранде. «Пусть горит. Может, ещё кто-нибудь ищет дорогу»."}
+      ]
+    },
+    {
+      "id": "ending_survivor",
+      "chapter": "Концовка",
+      "title": "Только выжить",
+      "type": "ending",
+      "text": "Уже стемнело, когда ты нашёл пустую будку обходчика. Внутри была сухая одежда, банка фасоли и щеколда, которую можно было закрыть изнутри. Впервые за двое суток не требовалось выбирать, кому достанется последняя ложка.\n\nТы поел прямо из банки. Потом зачем-то нашёл ещё три ложки, помыл их и разложил на столе.\n\nНочью ветка постучала в стекло. Три раза подряд. Ты сидел на кровати, сжимая в руке тяжёлый подсвечник, и ждал ещё двух ударов.\n\nДо самого утра больше никто не постучал.",
+      "conditions": [],
+      "choices": [],
+      "background": "forest",
+      "music": "dawn"
+    },
+    {
+      "id": "ending_military",
+      "chapter": "Концовка",
+      "title": "Военный порядок",
+      "type": "ending",
+      "text": "Тебе всё-таки дали трубку. Мама успела спросить, цел ли ты. Ты успел ответить «да». Потом дежурный аккуратно вынул трубку у тебя из рук. На разговор отвели десять секунд.\n\nВорота закрылись за вашей спиной. Вас накормили, осмотрели и выдали номера вместо имён. Здесь был свет, вода и вооружённая охрана.\n\nВ палатке на краю койки лежала та самая рассада. Старушка попросила подержать один стаканчик, пока она застелет постель. В графе «Имя» у неё тоже стояли цифры.\n\n— Валентина Петровна, — представилась она, протянув руку.\n\n— Артём, — сказал ты. И ещё раз, уже громче. — Артём Соколов.",
+      "conditions": [],
+      "choices": [],
+      "background": "camp",
+      "music": "dawn",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"broadcast","value":true},{"type":"flag","target":"matched","value":true}],"text":"Вечером пришла весть со станции. По именам, которые ты прочитал в эфире, успели собрать ещё один автобус. Среди найденных был сын кассирши."},
+        {"conditions":[{"type":"flag","target":"mila_found","value":false}],"text":"Из лагеря прислали список младшей школы. Против имени Милы стоял номер палатки и приписка: «Брату сказать, что спектакль перенесли. Билет действует»."}
+      ]
+    },
+    {
+      "id": "ending_message",
+      "chapter": "Концовка",
+      "title": "Последнее сообщение",
+      "type": "ending",
+      "text": "Лишь в тепле страницы из маминой папки отделились друг от друга. Между ними застряла карта памяти от диктофона. Даня вставил её в свой телефон. Первой записью была та самая проверка микрофона. На восьмёрке Мила чихнула, а дальше вместо смеха раздался мамин голос.\n\n«Тёма, цифры на обложке не про больных. Это километры. На сорок втором у нас будет первая остановка. Поезд там простоит до утра. Если решишь идти, иди только со взрослыми. И возьми папку. Здесь имена тех, кого вывезли до объявления карантина».\n\nНа обороте обложки был нарисован полумесяц. Значит, завтра вам снова в путь. Теперь ты знал куда.",
+      "conditions": [],
+      "choices": [],
+      "background": "dispatch",
+      "music": "dawn",
+      "sfx": "radio",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"broadcast","value":true},{"type":"flag","target":"matched","value":true}],"text":"Вечером пришла весть со станции. По именам, которые ты прочитал в эфире, успели собрать ещё один автобус. Среди найденных был сын кассирши."},
+        {"conditions":[{"type":"flag","target":"mila_found","value":false}],"text":"Из лагеря прислали список младшей школы. Против имени Милы стоял номер палатки и приписка: «Брату сказать, что спектакль перенесли. Билет действует»."}
+      ]
+    },
+    {
+      "id": "ending_silence",
+      "chapter": "Концовка",
+      "title": "Тишина",
+      "type": "ending",
+      "text": "Сил больше не осталось. Город шумел где-то далеко, но до тебя этот шум уже не доходил.\n\nВ новом мире иногда проигрывают не потому, что выбрали неправильно, а потому что слишком долго не останавливались.",
+      "conditions": [],
+      "choices": [],
+      "background": "railway",
+      "music": "dawn"
+    },
+    {
+      "id": "ending_road",
+      "chapter": "Концовка",
+      "title": "Дорога продолжается",
+      "type": "ending",
+      "text": "Ни дача, ни лагерь не стали окончательным ответом. Вы нашли укрытие до следующего утра и договорились решить всё после сна.\n\nИногда надежда — это не спасение. Иногда это просто ещё один день, который удалось прожить вместе.\n\nПод утро тебя разбудил скрип карандаша. Даня рисовал карту заново. Вместо названий улиц он подписывал места, где вас накормили, где можно переночевать и где ещё умеют чинить радиоприёмники.\n\n— Хочу оставить копию у переезда. Вдруг ещё кому пригодится.\n\nТы придвинул стул и дорисовал кирпичную башню у депо. Рядом с ней маленькое окно, из которого светит лампа. С этого окна и решили начать обратный путь.",
+      "conditions": [],
+      "choices": [],
+      "background": "dacha",
+      "music": "dawn",
+      "paragraphs": [
+        {"conditions":[{"type":"flag","target":"broadcast","value":true},{"type":"flag","target":"matched","value":true}],"text":"Вечером пришла весть со станции. По именам, которые ты прочитал в эфире, успели собрать ещё один автобус. Среди найденных был сын кассирши."},
+        {"conditions":[{"type":"flag","target":"mila_found","value":false}],"text":"Из лагеря прислали список младшей школы. Против имени Милы стоял номер палатки и приписка: «Брату сказать, что спектакль перенесли. Билет действует»."}
+      ]
+    }
   ]
 }

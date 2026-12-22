@@ -71,6 +71,15 @@ func get_scene(scene_id: String) -> Dictionary:
 	return scene_value as Dictionary
 
 
+func get_scene_text(scene: Dictionary) -> String:
+	var parts: Array[String] = [str(scene.get("text", ""))]
+	for paragraph: Dictionary in scene.get("paragraphs", []):
+		var availability := ChoiceResolver.get_conditions_availability(paragraph.get("conditions", []))
+		if availability.available:
+			parts.append(str(paragraph.text))
+	return "\n\n".join(parts)
+
+
 func get_scene_availability(scene_id: String) -> Dictionary:
 	var scene: Dictionary = get_scene(scene_id)
 	if scene.is_empty():
